@@ -384,6 +384,7 @@ $("ck").onsubmit=async e=>{
 
 // ---- الطيور، الألقاب، التشيك ليست، الذبات، الصور ----
 const FACES=[[580,82],[882,78],[805,362],null,[175,295],[405,88],[622,358],[440,348],[258,72],[728,92],[995,352]]; // مكان وجه كل طير في team.jpg (1280×720)، بنفس ترتيب BIRDS
+const PICS={3:"ahmad.jpg"}; // صورة خاصة للي ما طلع بصورة الطيور (أحمد يحب المرموط)
 const GHOST=[1100,250],TITLES=["ادفرنا","المطزطز"],MONTH=TODAY.slice(0,7);
 const LECS=S.filter(r=>r[4]==="l").map(r=>({k:r[0]+" "+r[1],d:r[0],t:r[2]}));
 let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[];
@@ -409,9 +410,9 @@ function renderFlock(){
     return `<div class="tl"><b>${esc(t)} هالشهر:</b> ${w?`${esc(nm(w.i))} <span class="stat">(${w.n} صوت)</span>`:`<span class="stat">ما أحد صوّت</span>`}${inn?`<label class="sr" for="v${k}">صوتك لـ${esc(t)}</label><select id="v${k}"><option value="">صوتك؟</option>${opts(sel)}</select>`:""}</div>`}).join("")
     +(inn?`<button type="button" class="go btn" id="voteBtn">صوّت</button>`:`<p class="stat">التصويت للطيور بس.</p>`);
   $("people").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i],s=.75,P=Object.values(prog[i]||{});
-    const face=f?` style="background-position:${44-f[0]*s}px ${44-f[1]*s}px;background-size:${1280*s}px auto"`:"";
+    const face=f?` style="background-position:${44-f[0]*s}px ${44-f[1]*s}px;background-size:${1280*s}px auto"`:PICS[i]?` style="background-image:url(${PICS[i]});background-size:cover;background-position:center"`:"";
     const bio=(profiles[i]&&profiles[i].bio)||"";
-    return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f?"":"👻"}</div>
+    return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f||PICS[i]?"":"👻"}</div>
       <h3>${esc(n)}</h3>${f?"":`<span class="badge">الرجل الخفي</span>`}${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
       <div class="stat">قال ${jokes.filter(j=>j.who===i).length} ذبة</div>
       ${inn?`<div class="stat">حضّر ${rows.filter(r=>r.idx===i).length} مرة · ذاكر ${P.filter(v=>v>=1).length} وراجع ${P.filter(v=>v>=2).length} من ${LECS.length} محاضرة</div>`:""}
