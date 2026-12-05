@@ -86,15 +86,13 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
         <div id="todayLine">تحضير اليوم</div>
         <label for="day">أي يوم؟ (تقدر تختار يوم قبل للتعديل)</label>
         <select id="day"></select>
-        <label for="who">مين اللي حضّر الشباب؟</label>
-        <select id="who"></select>
         <label for="pic">إثبات بالتصوير في الكلية (اختياري، +5 نقاط)</label>
         <input id="pic" type="file" accept="image/*">
         <button class="go" id="goBtn" type="submit">أنا حضّرت الشباب اليوم</button>
         <button type="button" class="go" id="login" style="background:#fff;color:#2b0713">دخول بحساب قوقل</button>
         <div class="msg" id="acct" hidden>داخل باسم <b id="acctName"></b> · <button type="button" class="x" id="logout" style="color:#ffe3a3">خروج</button></div>
         <div class="msg" id="msg" role="status"></div>
-        <div class="msg" id="adm" hidden>أنت المشرف عبدالله الناصر: تقدر تعدّل أي يوم وتمسح أي تحضير من «مين حضّرنا».</div>
+        <div class="msg" id="adm" hidden>أنت المشرف عبدالله الناصر: تقدر تمسح أي تحضير من «مين حضّرنا».</div>
       </form>
     </div>
     <div class="fig">
@@ -167,8 +165,11 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 <script>
 // إعدادات Firebase: الصقها من Project settings > Your apps > Web app
 window.SHALWA={
-  firebase:{apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""},
-  admins:["abdullahalnsr55@gmail.com"] // إيميل عبدالله الناصر (لازم يطابق firestore.rules)
+  firebase:{apiKey:"AIzaSyDvmvEt3KLQXzxkwfPxSiEciwbeVWN-j5E",authDomain:"tuyoor-shalwa.firebaseapp.com",projectId:"tuyoor-shalwa",storageBucket:"tuyoor-shalwa.firebasestorage.app",messagingSenderId:"772337067178",appId:"1:772337067178:web:9823c1d5cfcb25aa90dcd3"},
+  admins:["abdullahalnsr55@gmail.com"], // إيميل عبدالله الناصر (لازم يطابق firestore.rules)
+  // إيميل كل طير ورقمه في BIRDS. أي أحد ثاني ما يدخل. لازم يطابق birds() في firestore.rules
+  members:{"abdullahalnsr55@gmail.com":0,"ghaleb11121@gmail.com":1,"mohammedx669@gmail.com":2,"ahmednkh222@gmail.com":3,
+    "hammodaltaha@gmail.com":4,"ali564524@gmail.com":5,"hassanmadan47@gmail.com":7,"alimmmsssg@gmail.com":8,"alsamimohammed228@gmail.com":8,"f5rdark@gmail.com":10}
 };
 </script>
 <script>
@@ -216,17 +217,13 @@ const DAYS=Object.keys(byDay).sort();
 const attendable=d=>(byDay[d]||[]).some(r=>r[4]!=="x");
 const isToday=attendable(TODAY);
 const nextDay=DAYS.find(d=>d>TODAY&&attendable(d));
-let rows=[],db=null,me=null,busy=false,admin=false;
+let rows=[],db=null,me=null,busy=false,admin=false,mine=null;
 
 
-let saved=null;try{saved=localStorage.getItem("shalwa-who")}catch(e){}
-$("who").innerHTML=`<option value="">اختر اسمك</option>`+BIRDS.map((n,i)=>`<option value="${i}">طير شلوى ${esc(n)}</option>`).join("");
-if(saved!==null)$("who").value=saved;
-$("who").onchange=()=>{try{localStorage.setItem("shalwa-who",$("who").value)}catch(e){}};
 $("todayLine").innerHTML=isToday?`تحضير اليوم: <b>${esc(fmt(TODAY))}</b>`:`اليوم ${esc(fmt(TODAY))} ما فيه محاضرات.${nextDay?` أقرب دوام: <b>${esc(fmt(nextDay))}</b>`:""}`;
 const PICK=DAYS.filter(d=>d>=START&&d<=TODAY&&attendable(d)).reverse();
 $("day").innerHTML=PICK.map(d=>`<option value="${d}">${esc(fmt(d))}${d===TODAY?" (اليوم)":""}</option>`).join("")||`<option value="">ما فيه أيام دوام لين الحين</option>`;
-let confirmId=null;$("day").onchange=()=>{confirmId=null;$("msg").textContent=""};
+$("day").onchange=()=>{$("msg").textContent=""};
 $("goBtn").disabled=!PICK.length;
 
 function score(){
@@ -242,17 +239,17 @@ const card=(r,label)=>{const n=BIRDS[r.idx]||"";
   return `<div class="bird">${img}<div><small>${esc(label)}</small><span class="n">طير شلوى ${esc(n)}</span><small><span class="here">حضّرنا</span> · ${esc(t)}${r.photo?" · بالإثبات":""}</small></div>${del}</div>`};
 function render(){
   const day=isToday?TODAY:[...DAYS].reverse().find(d=>d<TODAY&&attendable(d));
-  const r=rows.find(x=>x.date===day);
+  const rs=rows.filter(x=>x.date===day);
   $("rollTitle").textContent=isToday?"مين حضّرنا اليوم؟":"مين حضّرنا آخر دوام؟";
   $("rollNote").textContent=day?fmt(day):"الترم ما بدأ.";
   const hist=rows.filter(x=>x.date!==day).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,admin?99:8);
-  $("roll").innerHTML=(r?card(r,"بطل اليوم"):`<div class="bird"><div><span class="n late">ما أحد حضّرنا ${day===TODAY?"اليوم":"ذاك اليوم"}!</span><small>يا طيور شلوى، وين الفزعة؟</small></div></div>`)
+  $("roll").innerHTML=(rs.length?rs.map(x=>card(x,"بطل اليوم")).join(""):`<div class="bird"><div><span class="n late">ما أحد حضّرنا ${day===TODAY?"اليوم":"ذاك اليوم"}!</span><small>يا طيور شلوى، وين الفزعة؟</small></div></div>`)
     +hist.map(x=>card(x,fmt(x.date))).join("");
   const AD=DAYS.filter(d=>d>=START&&attendable(d));let yes=0,no=0;
-  $("cal").innerHTML=AD.map(d=>{const x=rows.find(y=>y.date===d);const st=x?"yes":d<TODAY?"no":d===TODAY?"no":"soon";
+  $("cal").innerHTML=AD.map(d=>{const xs=rows.filter(y=>y.date===d),x=xs.length;const st=x?"yes":d<TODAY?"no":d===TODAY?"no":"soon";
     if(x)yes++;else if(d<=TODAY)no++;
     const lab=parse(d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{weekday:"short",day:"numeric",month:"short"});
-    return `<div class="cell ${st}${d===TODAY?" now":""}"><b>${esc(lab)}</b><span>${x?"✓ "+esc(BIRDS[x.idx]||""):d<=TODAY?"✗ ما أحد":"لسّا"}</span></div>`}).join("");
+    return `<div class="cell ${st}${d===TODAY?" now":""}"><b>${esc(lab)}</b><span>${x?"✓ "+xs.map(y=>esc(BIRDS[y.idx]||"")).join("، "):d<=TODAY?"✗ ما أحد":"لسّا"}</span></div>`}).join("");
   $("calNote").textContent=`حضّرنا ${yes} يوم، وفاتنا ${no} يوم، من ${AD.length} يوم دوام بالترم.`;
   const sc=score(),max=Math.max(1,sc[0].pts),L=sc.length;
   $("board").innerHTML=sc.map((b,k)=>{const title=!sc[0].pts?"":k<3?GOOD[k]:k===L-1?BAD[1]:k===L-2?BAD[0]:"";
@@ -264,8 +261,8 @@ let week=WEEKS.reduce((w,x)=>x[1]<=TODAY?x[0]:w,14);
 function sched(){
   $("weeks").innerHTML=WEEKS.map(([n])=>`<button type="button" aria-pressed="${n===week}" data-w="${n}">الأسبوع ${n}</button>`).join("");
   const start=WEEKS.find(w=>w[0]===week)[1];const end=ymd(new Date(parse(start).getTime()+6*864e5));
-  $("sched").innerHTML=DAYS.filter(d=>d>=start&&d<=end).map(d=>{const c=rows.find(r=>r.date===d);
-    return `<div class="day${d===TODAY?" today":""}"><h3>${esc(fmt(d))}<span>${d===TODAY?"اليوم · ":""}${attendable(d)?(c?`حضّرنا: ${esc(BIRDS[c.idx]||"")}`:(d<=TODAY&&d>=START?"ما أحد حضّرنا":"")):"تحضير للاختبار"}</span></h3>${byDay[d].map(r=>`<div class="it ${r[4]}"><time>${esc(r[1])}</time><div><div class="t" dir="ltr" style="text-align:right">${esc(r[2])}</div>${r[3]?`<div class="w">${esc(r[3])}</div>`:""}</div></div>`).join("")}</div>`}).join("");
+  $("sched").innerHTML=DAYS.filter(d=>d>=start&&d<=end).map(d=>{const c=rows.filter(r=>r.date===d).map(r=>BIRDS[r.idx]||"").join("، ");
+    return `<div class="day${d===TODAY?" today":""}"><h3>${esc(fmt(d))}<span>${d===TODAY?"اليوم · ":""}${attendable(d)?(c?`حضّرنا: ${esc(c)}`:(d<=TODAY&&d>=START?"ما أحد حضّرنا":"")):"تحضير للاختبار"}</span></h3>${byDay[d].map(r=>`<div class="it ${r[4]}"><time>${esc(r[1])}</time><div><div class="t" dir="ltr" style="text-align:right">${esc(r[2])}</div>${r[3]?`<div class="w">${esc(r[3])}</div>`:""}</div></div>`).join("")}</div>`}).join("");
 }
 $("weeks").onclick=e=>{const b=e.target.closest("[data-w]");if(b){week=+b.dataset.w;sched()}};
 $("roll").onclick=async e=>{
@@ -283,14 +280,12 @@ async function shrink(file){
 }
 $("ck").onsubmit=async e=>{
   e.preventDefault();if(busy)return;
-  const v=$("who").value;const msg=$("msg");
-  if(v===""){msg.textContent="اختر اسمك أول.";return}
+  const msg=$("msg");
   if(!db||!me){msg.textContent="سجّل دخول بقوقل أول.";return}
+  if(mine===null){msg.textContent="مانت بطير شلوى، صرّف نفسك.";return}
   const D=$("day").value;if(!D){msg.textContent="اختر اليوم.";return}
-  const idx=+v,id=D;
-  {const o=rows.find(r=>r.id===id);if(o&&!admin&&o.idx!==idx){msg.textContent=`${fmt(D)} مسجل باسم طير شلوى ${BIRDS[o.idx]||""}. التعديل بس عند المشرف عبدالله الناصر.`;return}
-  if(o&&confirmId!==id){if(o.idx===idx&&!$("pic").files[0]){msg.textContent=`هذا اليوم مسجل باسمك من قبل، كفو.`;return}confirmId=id;msg.textContent=`${fmt(D)} مسجل باسم طير شلوى ${BIRDS[o.idx]||""}. اضغط الزر مرة ثانية عشان تعدّله.`;return}}
-  confirmId=null;
+  const idx=mine,id=D+"_"+idx;
+  if(rows.some(r=>r.id===id)&&!$("pic").files[0]){msg.textContent="هذا اليوم مسجل باسمك من قبل، كفو. (تقدر ترفع صورة إثبات)";return}
   busy=true;$("goBtn").disabled=true;msg.textContent="جاري التحضير…";
   try{
     let photo=null;const f=$("pic").files[0];
@@ -310,15 +305,19 @@ render();sched();
   const app=initializeApp(C.firebase),auth=A.getAuth(app),fs=F.getFirestore(app),col=F.collection(fs,"checkins");
   db={set:(id,o)=>F.setDoc(F.doc(fs,"checkins",id),o),del:id=>F.deleteDoc(F.doc(fs,"checkins",id))};
   const ADM=(C.admins||[]).map(x=>x.toLowerCase());
+  const MEM=Object.fromEntries(Object.entries(C.members||{}).map(([k,v])=>[k.toLowerCase(),v]));
   $("login").onclick=async()=>{const p=new A.GoogleAuthProvider();
     try{await A.signInWithPopup(auth,p)}catch(e){if(/popup|not-supported/.test(e.code||""))A.signInWithRedirect(auth,p);else $("msg").textContent="ما قدرنا ندخلك، جرّب مرة ثانية."}};
   $("logout").onclick=()=>A.signOut(auth);
   let unsub=null;
   A.onAuthStateChanged(auth,u=>{
-    me=u?u.uid:null;admin=!!u&&ADM.includes((u.email||"").toLowerCase());
-    $("adm").hidden=!admin;$("login").hidden=!!u;$("acct").hidden=!u;$("acctName").textContent=u?(u.displayName||u.email||""):"";
+    const em=u?(u.email||"").toLowerCase():"";
+    me=u?u.uid:null;admin=!!u&&ADM.includes(em);
+    mine=u&&Number.isInteger(MEM[em])?MEM[em]:null;
+    $("adm").hidden=!admin;$("login").hidden=!!u;$("acct").hidden=!u;$("acctName").textContent=u?(mine!==null?"طير شلوى "+BIRDS[mine]:(u.email||"")):"";
     if(unsub){unsub();unsub=null}
     if(!u){rows=[];render();sched();$("msg").textContent="سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
+    if(mine===null){rows=[];render();sched();$("msg").textContent="مانت بطير شلوى، صرّف نفسك.";return}
     $("msg").textContent="";
     const timer=setTimeout(()=>{$("rollNote").textContent+=" (التحميل متأخر…)"},10000);
     unsub=F.onSnapshot(col,snap=>{clearTimeout(timer);
