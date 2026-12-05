@@ -194,7 +194,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
     </div>
   </div>
 </header>
-<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">الطيور</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#pics">صور السنة</a><a href="#sched-s" class="priv" hidden>الجدول</a></nav>
+<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">الطيور</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#pics">صور السنة</a><a href="#sched-s" class="priv" hidden>الجدول</a><a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="margin-inline-start:auto">انستقرام @6uyoor_shalwa</a></nav>
 
 <section class="band" id="birds"><div class="wrap">
   <h2>تعرّف على الطيور</h2>
@@ -261,6 +261,8 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <p class="stat" id="plogin">رفع الصور والتصويت عليها للطيور بس.</p>
   <div class="corkboard"><div class="photos" id="plist"></div></div>
 </div></section>
+
+<footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef">تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></footer>
 
 <dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
 
@@ -402,7 +404,7 @@ $("ck").onsubmit=async e=>{
 
 // ---- الطيور، الألقاب، التشيك ليست، الذبات، الصور ----
 const FACES=[[580,82],[882,78],[805,362],null,[175,295],[405,88],[622,358],[440,348],[258,72],[728,92],[995,352]]; // مكان وجه كل طير في team.jpg (1280×720)، بنفس ترتيب BIRDS
-const PICS={3:"ahmad.jpg"}; // صورة خاصة للي ما طلع بصورة الطيور (أحمد يحب المرموط)
+const PICS={3:"ahmad.jpg"},NICK={3:"المرموط"}; // صورة خاصة للي ما طلع بصورة الطيور (أحمد يحب المرموط)
 const TITLES=["ادفرنا","المطزطز"],MONTH=TODAY.slice(0,7);
 const LECS=S.filter(r=>r[4]==="l").map(r=>({k:r[0]+" "+r[1],d:r[0],t:r[2]}));
 let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[];
@@ -434,7 +436,7 @@ function renderFlock(){
     const face=own?` style="background-image:url(${esc(own)});background-size:cover;background-position:center"`:f?` style="background-position:${44-f[0]*s}px ${44-f[1]*s}px;background-size:${1280*s}px auto"`:"";
     const bio=(profiles[i]&&profiles[i].bio)||"";
     return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f||own?"":"🐦"}</div>
-      <h3>${esc(n)}</h3>${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
+      <h3>${esc(n)}</h3>${NICK[i]?`<span class="badge">${esc(NICK[i])}</span>`:""}${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
       <div class="stat">قال ${jokes.filter(j=>j.who===i).length} ذبة</div>
       ${inn?`<div class="stat">حضّر ${rows.filter(r=>r.idx===i).length} مرة · ذاكر ${P.filter(v=>v>=1).length} وراجع ${P.filter(v=>v>=2).length} من ${LECS.length} محاضرة</div>`:""}
       <p>${bio?esc(bio):`<span class="stat">ما كتب نبذة لين الحين.</span>`}</p>
