@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طيور شلوى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, playful brotherhood roll-call; loud headline, tidy roll.
+   IDEA: a flock's roll-call board — each brother is a bird in the V; the leader flies gold.
+   PICTURE: a falconer in shemagh with a falcon on his fist against a desert sunset, gold title in the sky.
+   COLOUR and TYPE: wine #4a0f22 dominant, warm white support, gold #f2b632 accent, coral for late; Lalezar + IBM Plex Sans Arabic.
+   LAYOUT: hero with check-in card, then today's roll, leaderboard, full term schedule. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f3,#1a070e);--ink:light-dark(#2a0c16,#f7ece8);--mute:light-dark(#7a5a63,#bf9ea7);--card:light-dark(#fff,#2a0f19);--line:light-dark(#ecdcd6,#43202b);--wine:#4a0f22;--gold:#f2b632;--coral:#ef5b4c;--ok:#2f9e6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lalezar,"IBM Plex Sans Arabic",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.hero{background:radial-gradient(120% 90% at 20% 0%,#7a1c39 0%,var(--wine) 55%,#2b0713 100%);color:#fff4ef}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(54px,9vw,104px);color:#fff}
+.hero p{max-width:60ch;color:#f3d7d0;margin:0;font-size:18px}
+.fig{position:relative;min-height:360px}.fig{display:flex;flex-direction:column;gap:10px;min-height:0}.fig>svg{position:static!important;width:100%;height:auto!important;aspect-ratio:4/3}.v{display:none}.v.on{display:inline}
+.vs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.vs button{background:rgba(255,255,255,.1);color:#fff4ef;border:1px solid rgba(255,255,255,.25);min-height:40px;padding:6px 12px;font-size:14px}.vs button[aria-pressed=true]{background:var(--gold);color:#2b0713}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ck{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;margin-top:22px;max-width:520px}
+.ck b{color:var(--gold)}
+label{display:block;font-weight:600;margin:10px 0 6px}
+select,input[type=file],button{font:inherit;font-size:16px;min-height:44px;border-radius:12px}
+select{width:100%;padding:8px 12px;border:1px solid rgba(255,255,255,.3);background:#2b0713;color:#fff}
+input[type=file]{width:100%;color:#f3d7d0}
+button{border:0;padding:10px 18px;cursor:pointer;font-weight:700}
+.go{background:var(--gold);color:#2b0713;width:100%;margin-top:14px;font-size:18px}
+.go:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{min-height:1.6em;margin-top:8px;color:#ffe3a3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.bird{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.bird img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;cursor:zoom-in}
+.bird .n{font-weight:700}.bird small{display:block;color:var(--mute)}
+.late{color:var(--coral);font-weight:700}.here{color:var(--ok);font-weight:700}
+.x{margin-inline-start:auto;background:none;color:var(--mute);font-size:14px;padding:6px 8px;min-height:36px}
+.board{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rk{font-family:Lalezar,sans-serif;font-size:28px;text-align:center;color:var(--mute)}
+.row.top1{background:linear-gradient(90deg,rgba(242,182,50,.25),var(--card));border-color:var(--gold)}.row.top1 .rk{color:var(--gold)}
+.row.bad{border-color:rgba(239,91,76,.5)}
+.tt{font-size:14px;color:var(--mute)}.row.top1 .tt,.row.top2 .tt,.row.top3 .tt{color:#b07d10}.row.bad .tt{color:var(--coral)}
+.bar{height:6px;background:var(--line);border-radius:4px;margin-top:6px}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.pts{font-family:Lalezar,sans-serif;font-size:26px;white-space:nowrap}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.weeks button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.weeks button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.day.today{border:2px solid var(--gold)}
+.day h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.day h3 span{font-weight:400;color:var(--mute);font-size:14px}
+.it{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
+.it time{font-weight:700;white-space:nowrap;direction:ltr;text-align:right}
+.it.e .t{color:var(--coral);font-weight:700}.it.x{color:var(--mute)}
+.it .w{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:18px}
+.cell{border-radius:12px;padding:8px 10px;border:1px solid var(--line);background:var(--card);font-size:14px;line-height:1.35}
+.cell b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.cell.yes{background:rgba(47,158,107,.14);border-color:var(--ok)}.cell.yes span{color:var(--ok);font-weight:700}
+.cell.no{background:rgba(239,91,76,.1);border-color:rgba(239,91,76,.55)}.cell.no span{color:var(--coral);font-weight:700}
+.cell.soon span{color:var(--mute)}.cell.now{outline:2px solid var(--gold)}
+dialog{border:0;border-radius:16px;padding:0;max-width:92vw;background:#000}dialog img{display:block;max-width:92vw;max-height:85vh}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:220px;order:-1}}
+@media(prefers-reduced-motion:no-preference){#falcon{animation:soar 4s ease-in-out infinite alternate}@keyframes soar{to{translate:0 -8px}}#flock{animation:fly 6s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(-14px,-10px)}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1 class="sr">طيور شلوى</h1>
+      <p>حيّاكم الله في عش طيور شلوى، صفوة طلاب كلية الطب بجامعة الإمام عبدالرحمن بن فيصل. سربٌ لا يتأخر، وإن تأخر فثمّة طيرٌ يحضّره. هنا يُسجَّل الوفاء، وتُحسب النقاط، ويُعرف السنافي من الردي.</p>
+      <form class="ck" id="ck">
+        <div id="todayLine">تحضير اليوم</div>
+        <label for="day">أي يوم؟ (تقدر تختار يوم قبل للتعديل)</label>
+        <select id="day"></select>
+        <label for="who">مين اللي حضّر الشباب؟</label>
+        <select id="who"></select>
+        <label for="pic">إثبات بالتصوير في الكلية (اختياري، +5 نقاط)</label>
+        <input id="pic" type="file" accept="image/*">
+        <button class="go" id="goBtn" type="submit">أنا حضّرت الشباب اليوم</button>
+        <button type="button" class="go" id="login" style="background:#fff;color:#2b0713">دخول بحساب قوقل</button>
+        <div class="msg" id="acct" hidden>داخل باسم <b id="acctName"></b> · <button type="button" class="x" id="logout" style="color:#ffe3a3">خروج</button></div>
+        <div class="msg" id="msg" role="status"></div>
+        <div class="msg" id="adm" hidden>أنت المشرف عبدالله الناصر: تقدر تعدّل أي يوم وتمسح أي تحضير من «مين حضّرنا».</div>
+      </form>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="border-radius:22px" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0510"/><stop offset=".45" stop-color="#6e1a2c"/><stop offset=".75" stop-color="#c2552f"/><stop offset="1" stop-color="#f0a040"/></linearGradient>
+          <radialGradient id="sun"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#f2b632"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".6" stop-color="#f2b632"/><stop offset="1" stop-color="#a8701a"/></linearGradient>
+          <path id="b" d="M-22 4 C-14 -8 -6 -8 0 2 C6 -8 14 -8 22 4 C14 -2 6 -1 0 8 C-6 -1 -14 -2 -22 4Z"/>
+          <path id="w" d="M0 -4 C-18 -22 -50 -40 -98 -44 C-84 -36 -76 -30 -70 -24 C-82 -24 -90 -20 -96 -14 C-80 -14 -70 -10 -62 -6 C-72 -4 -80 2 -84 8 C-60 4 -36 6 -12 14Z"/>
+          <g id="camel"><path d="M-14 0 V-10 C-14 -14 -10 -16 -6 -16 C-4 -22 2 -22 4 -16 C8 -16 10 -14 12 -18 L14 -24 C15 -26 18 -26 19 -24 L18 -20 C16 -14 14 -10 12 -10 V0 H10 V-8 H-10 V0Z"/></g>
+          <g id="palm"><path d="M-2 0 C-1 -20 0 -34 2 -44 L5 -44 C3 -34 2 -20 2 0Z"/><path d="M3 -44 C-8 -50 -18 -48 -24 -40 C-14 -44 -6 -44 3 -44 C-2 -56 -12 -60 -20 -58 C-10 -54 -4 -50 3 -44 C6 -56 14 -60 22 -58 C14 -54 8 -50 3 -44 C14 -50 24 -48 28 -40 C18 -44 10 -44 3 -44Z"/></g>
+        </defs>
+        <g>
+          <rect width="400" height="300" fill="url(#sky)"/>
+          <g fill="#fff4ef" opacity=".7"><circle cx="40" cy="30" r="1.2"/><circle cx="330" cy="24" r="1"/><circle cx="250" cy="50" r="1.1"/></g>
+          <circle cx="190" cy="215" r="110" fill="url(#sun)"/>
+          <circle cx="190" cy="215" r="58" fill="#ffd36b"/>
+          <path d="M0 232 C80 214 150 222 230 236 C300 222 350 220 400 228 V300 H0Z" fill="#9c4428"/>
+          <g fill="#5a1620"><use href="#camel" transform="translate(320,226) scale(.8)"/><use href="#camel" transform="translate(344,229) scale(.7)"/></g>
+          <g fill="#1c0510" transform="translate(28,24)">
+            <path d="M150 300 L158 196 C160 180 196 180 198 196 L206 300Z"/>
+            <path d="M160 172 C158 146 196 146 194 172 L204 214 C192 206 162 206 150 214Z"/>
+            <circle cx="177" cy="166" r="13"/>
+            <rect x="160" y="152" width="34" height="5" rx="2.5" fill="#000"/>
+            <path d="M194 198 L232 186 L238 154" stroke="#1c0510" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="240" cy="132" rx="10" ry="18"/>
+            <circle cx="238" cy="110" r="8"/>
+            <path d="M231 108 C225 108 224 115 228 118 L230 114Z"/>
+            <path d="M236 148 L242 170 L248 148Z"/>
+          </g>
+          <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".55"/><feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#f2b632" flood-opacity=".35"/></filter>
+          <g filter="url(#glow)">
+            <text x="200" y="76" text-anchor="middle" font-family="Lalezar,sans-serif" font-size="68" fill="url(#gold)" stroke="#5a3608" stroke-width="1.4" paint-order="stroke">طيور شلوى</text>
+          </g>
+          <path d="M120 96 H178 M222 96 H280" stroke="#f2b632" stroke-width="1.5" opacity=".8"/>
+          <path d="M200 90 L206 96 L200 102 L194 96Z" fill="#f2b632"/>
+          <text x="200" y="120" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="600" font-size="12.5" fill="#ffe7c2" opacity=".9">صفوة طب جامعة الإمام عبدالرحمن بن فيصل</text>
+          <path d="M0 262 C90 252 170 268 260 264 C320 260 360 254 400 258 V300 H0Z" fill="#2b0713"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2 id="rollTitle">سرب اليوم</h2>
+  <p class="note" id="rollNote"></p>
+  <div class="grid" id="roll"></div>
+  <h2 style="margin-top:34px">أيام الترم: حضّرنا أحد ولا لا؟</h2>
+  <p class="note" id="calNote"></p>
+  <div class="cal" id="cal"></div>
+</div></section>
+
+<section class="band" style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
+  <h2>أفضل طير في طيور شلوى</h2>
+  <p class="note">10 نقاط لكل يوم تحضّر فيه الشباب، و+5 إذا فيه صورة إثبات. اللي ما حضّرنا ولا مرة: متأخر — وجب التحضير.</p>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>محاضرات الترم — Renal Module</h2>
+  <p class="note">من جدول الطلاب (Male) للفصل الأول 2026–2027. الأسبوع 19 مكتوب بالجدول 2026 والصحيح يناير 2027. إجازة منتصف السنة من 8 إلى 16 يناير.</p>
+  <div class="weeks" id="weeks"></div>
+  <div id="sched"></div>
+</div></section>
+
+<dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
+
+<script>
+// إعدادات Firebase: الصقها من Project settings > Your apps > Web app
+window.SHALWA={
+  firebase:{apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""},
+  admins:["ADMIN_EMAIL@gmail.com"] // إيميل عبدالله الناصر (لازم يطابق firestore.rules)
+};
+</script>
+<script>
+{
+const BIRDS=["عبدالله الناصر","غالب الناصر","محمد الحداد","أحمد الخباز","محمد آل طه","علي الملاحي","محمد القاوز","حسن المدن","علي آل حسين","محمد الحسن","محمد انصيران"];
+const GOOD=["سنافي طير شلوى","ذيب طير شلوى","كفو طير شلوى"];
+const BAD=["نايم طير شلوى","ردي طير شلوى"];
+// kind: l lecture, p practical/tutorial/PBL, e exam, a activity/meeting, x exam prep (no check-in)
+const S=[
+["2026-11-29","09-11","GIT Midterm III","","e"],["2026-11-29","01-02","Renal Module Starts","","a"],["2026-11-29","03-04","Clinical Skills Lecture: Renal & urinary system — history, examination & clinical reasoning (Online)","","l"],
+["2026-11-30","08-10","Clinical Skills Tutorial 1 RENAL: Renal and urinary system","","p"],["2026-11-30","10-11","Anatomy Lecture 1: Anatomy of the urinary system","Dr. Essam","l"],["2026-11-30","11-12","Anatomy Lecture 2: Anatomy of the urinary system","Dr. Essam","l"],["2026-11-30","01-03","PBL 8-A","","p"],
+["2026-12-01","08-09","Renal Physiology-1: Introduction to the renal system","Dr. Badar","l"],["2026-12-01","09-10","Renal Physiology-2: Renal Filtration","Dr. Badar","l"],["2026-12-01","10-12","Activity Hour","","a"],["2026-12-01","01-02","Body Fluids-1: Control of body fluid osmolarity","Dr. Ali","l"],["2026-12-01","02-03","Body Fluids-2: Control of body fluid volume","Dr. Ali","l"],
+["2026-12-02","08-09","Anatomy Lecture 3: Histology of the urinary system","Dr. Siraj","l"],["2026-12-02","09-10","Anatomy Lecture 4: The Nephron","Dr. Siraj","l"],["2026-12-02","10-11","Renal Physiology-3: Renal tubular mechanism I","Dr. Badar","l"],["2026-12-02","11-12","Renal Physiology-4: Renal tubular mechanism II","Dr. Badar","l"],
+["2026-12-03","08-12","Anatomy Practical 1 RENAL: Posterior abdominal wall and urinary system","","p"],
+["2026-12-06","08-09","HPKM Lecture 25: Health Promotion & Vaccinations","Dr. Amal","l"],["2026-12-06","09-10","Renal Physiology-5: Pathophysiology of Acute Kidney Injury","Dr. Badar","l"],["2026-12-06","10-11","Renal Physiology-6: Pathophysiology of Chronic renal failure","Dr. Badar","l"],["2026-12-06","11-12","HPKM Lecture 26: Health Promotion and Family Planning","Dr. Marwa","l"],
+["2026-12-07","08-10","Clinical Skills Tutorial II RENAL: Undifferentiated symptoms","","p"],["2026-12-07","10-12","PBL 8-B","","p"],["2026-12-07","01-03","PBL 9-A","","p"],
+["2026-12-08","08-09","Anatomy Lecture 5: Embryology of Urinary System & Anomalies","Dr. Siraj","l"],["2026-12-08","09-10","HPKM Lecture 27: Health Promotion and HIV/AIDS","Dr. Marwa","l"],["2026-12-08","10-12","Activity Hour","","a"],
+["2026-12-09","08-09","Renal Physiology-7: Micturition and continence","Dr. Badar","l"],["2026-12-09","09-10","Microbiology Lecture 1: Urinary Tract Infections I","Dr. Asma Sawan","l"],["2026-12-09","10-11","Microbiology Lecture 2: Urinary Tract Infections II","Dr. Asma Sawan","l"],["2026-12-09","11-12","Microbiology Lecture 3: UTI III (parasitic infections)","Prof. Aymen Badri","l"],["2026-12-09","01-02","Histology practical: Urinary system","Dr. Siraj","p"],
+["2026-12-10","08-12","Anatomy Practical II RENAL","","p"],["2026-12-10","01-02","Microbiology Lab: UTI (Department)","","p"],
+["2026-12-13","08-09","Acid-Base Physiology-1: Introduction to acid-base balance in biological fluids","Dr. Ali","l"],["2026-12-13","09-10","Acid-Base Physiology-2: Regulatory Mechanism","Dr. Ali","l"],["2026-12-13","10-11","HPKM Lecture 28: Health Promotion and TB","Dr. Marwa","l"],["2026-12-13","11-12","HPKM Lecture 29: Health Promotion and Malaria","Dr. Marwa","l"],
+["2026-12-14","08-10","Acid-Base Physiology-3: Case studies of Acidosis and Alkalosis","Dr. Ali","l"],["2026-12-14","10-12","PBL 9-B","","p"],["2026-12-14","01-02","Biochemistry Lecture 1: Laboratory investigations for the renal system-1","Dr. Shakil","l"],
+["2026-12-15","08-09","SPC Meeting V","","a"],["2026-12-15","09-10","Biochemistry Lecture 2: Laboratory investigations for the renal system-2","Dr. Shakil","l"],["2026-12-15","10-12","Activity Hour","","a"],
+["2026-12-16","08-09","Acid-Base Physiology-4: Case studies of Acidosis and Alkalosis","Dr. Ali","l"],["2026-12-16","09-10","Pharmacology Lecture 1: Drugs in the Treatment of UTI & Urinary antiseptics","Dr. Tahir","l"],["2026-12-16","10-12","Pharmacology Lectures 2 & 3: Diuretics & pharmacological treatment of renal disorders","Dr. Tahir","l"],
+["2026-12-17","09-11","HAVIS Session RENAL (Online)","","l"],
+["2026-12-20","09-11","SPC Presentation","","a"],["2026-12-20","02-04","SPC Presentation","","a"],
+["2026-12-21","09-11","SPC Presentation","","a"],["2026-12-21","02-04","SPC Presentation","","a"],
+["2026-12-22","09-11","OSCE Revision","","p"],["2026-12-22","02-04","Exam Preparation","","x"],
+["2026-12-23","09-11","OSCE Exam (Clinical Skills)","","e"],["2026-12-23","02-04","Exam Preparation","","x"],
+["2026-12-24","09-04","Exam Preparation","","x"],
+["2026-12-27","09-11","OSPE Exam — Anatomy","","e"],["2026-12-27","02-04","Exam Preparation","","x"],
+["2026-12-28","09-04","Exam Preparation","","x"],["2026-12-29","09-04","Exam Preparation","","x"],["2026-12-30","09-04","Exam Preparation","","x"],["2026-12-31","09-04","Exam Preparation","","x"],
+["2027-01-03","09-11","End of Term-1 MCQ & EMQ Exam","","e"],["2027-01-04","09-04","Exam Preparation","","x"],["2027-01-05","09-04","Exam Preparation","","x"],["2027-01-06","09-04","Exam Preparation","","x"],
+["2027-01-07","09-11","End of Term-1 SAQ Exam","","e"]];
+const WEEKS=[[14,"2026-11-29"],[15,"2026-12-06"],[16,"2026-12-13"],[17,"2026-12-20"],[18,"2026-12-27"],[19,"2027-01-03"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=ymd(new Date());
+const START="2026-11-29"; // tracking starts with the Renal module
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=s=>parse(s).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{weekday:"long",day:"numeric",month:"long"});
+const byDay={};for(const r of S)(byDay[r[0]]??=[]).push(r);
+const DAYS=Object.keys(byDay).sort();
+const attendable=d=>(byDay[d]||[]).some(r=>r[4]!=="x");
+const isToday=attendable(TODAY);
+const nextDay=DAYS.find(d=>d>TODAY&&attendable(d));
+let rows=[],db=null,me=null,busy=false,admin=false;
+
+
+let saved=null;try{saved=localStorage.getItem("shalwa-who")}catch(e){}
+$("who").innerHTML=`<option value="">اختر اسمك</option>`+BIRDS.map((n,i)=>`<option value="${i}">طير شلوى ${esc(n)}</option>`).join("");
+if(saved!==null)$("who").value=saved;
+$("who").onchange=()=>{try{localStorage.setItem("shalwa-who",$("who").value)}catch(e){}};
+$("todayLine").innerHTML=isToday?`تحضير اليوم: <b>${esc(fmt(TODAY))}</b>`:`اليوم ${esc(fmt(TODAY))} ما فيه محاضرات.${nextDay?` أقرب دوام: <b>${esc(fmt(nextDay))}</b>`:""}`;
+const PICK=DAYS.filter(d=>d>=START&&d<=TODAY&&attendable(d)).reverse();
+$("day").innerHTML=PICK.map(d=>`<option value="${d}">${esc(fmt(d))}${d===TODAY?" (اليوم)":""}</option>`).join("")||`<option value="">ما فيه أيام دوام لين الحين</option>`;
+let confirmId=null;$("day").onchange=()=>{confirmId=null;$("msg").textContent=""};
+$("goBtn").disabled=!PICK.length;
+
+function score(){
+  const p=BIRDS.map((n,i)=>({n,i,pts:0,days:0,pics:0}));
+  for(const r of rows){const b=p[r.idx];if(!b)continue;b.days++;b.pts+=10;if(r.photo){b.pics++;b.pts+=5}}
+  return p.sort((a,b)=>b.pts-a.pts||b.days-a.days);
+}
+const okPic=p=>typeof p==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
+const card=(r,label)=>{const n=BIRDS[r.idx]||"";
+  const t=new Date(r.at).toLocaleTimeString("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit"});
+  const img=okPic(r.photo)?`<img src="${esc(r.photo)}" alt="إثبات ${esc(n)}" data-z>`:"";
+  const del=admin||(me&&r.by===me)?`<button class="x" data-del="${esc(r.id)}" aria-label="إلغاء التحضير">إلغاء</button>`:"";
+  return `<div class="bird">${img}<div><small>${esc(label)}</small><span class="n">طير شلوى ${esc(n)}</span><small><span class="here">حضّرنا</span> · ${esc(t)}${r.photo?" · بالإثبات":""}</small></div>${del}</div>`};
+function render(){
+  const day=isToday?TODAY:[...DAYS].reverse().find(d=>d<TODAY&&attendable(d));
+  const r=rows.find(x=>x.date===day);
+  $("rollTitle").textContent=isToday?"مين حضّرنا اليوم؟":"مين حضّرنا آخر دوام؟";
+  $("rollNote").textContent=day?fmt(day):"الترم ما بدأ.";
+  const hist=rows.filter(x=>x.date!==day).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,admin?99:8);
+  $("roll").innerHTML=(r?card(r,"بطل اليوم"):`<div class="bird"><div><span class="n late">ما أحد حضّرنا ${day===TODAY?"اليوم":"ذاك اليوم"}!</span><small>يا طيور شلوى، وين الفزعة؟</small></div></div>`)
+    +hist.map(x=>card(x,fmt(x.date))).join("");
+  const AD=DAYS.filter(d=>d>=START&&attendable(d));let yes=0,no=0;
+  $("cal").innerHTML=AD.map(d=>{const x=rows.find(y=>y.date===d);const st=x?"yes":d<TODAY?"no":d===TODAY?"no":"soon";
+    if(x)yes++;else if(d<=TODAY)no++;
+    const lab=parse(d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{weekday:"short",day:"numeric",month:"short"});
+    return `<div class="cell ${st}${d===TODAY?" now":""}"><b>${esc(lab)}</b><span>${x?"✓ "+esc(BIRDS[x.idx]||""):d<=TODAY?"✗ ما أحد":"لسّا"}</span></div>`}).join("");
+  $("calNote").textContent=`حضّرنا ${yes} يوم، وفاتنا ${no} يوم، من ${AD.length} يوم دوام بالترم.`;
+  const sc=score(),max=Math.max(1,sc[0].pts),L=sc.length;
+  $("board").innerHTML=sc.map((b,k)=>{const title=!sc[0].pts?"":k<3?GOOD[k]:k===L-1?BAD[1]:k===L-2?BAD[0]:"";
+    const cls=k<3&&b.pts?"top"+(k+1):k>=L-2?"bad":"";
+    const late=b.days?"":`<span class="late">متأخر — وجب التحضير</span> · `;
+    return `<div class="row ${cls}"><div class="rk">${k+1}</div><div><div class="n"><b>طير شلوى ${esc(b.n)}</b></div><div class="tt">${late}${title?esc(title)+" · ":""}حضّرنا ${b.days} مرة · ${b.pics} صورة</div><div class="bar"><i style="width:${b.pts/max*100}%"></i></div></div><div class="pts">${b.pts}</div></div>`}).join("");
+}
+let week=WEEKS.reduce((w,x)=>x[1]<=TODAY?x[0]:w,14);
+function sched(){
+  $("weeks").innerHTML=WEEKS.map(([n])=>`<button type="button" aria-pressed="${n===week}" data-w="${n}">الأسبوع ${n}</button>`).join("");
+  const start=WEEKS.find(w=>w[0]===week)[1];const end=ymd(new Date(parse(start).getTime()+6*864e5));
+  $("sched").innerHTML=DAYS.filter(d=>d>=start&&d<=end).map(d=>{const c=rows.find(r=>r.date===d);
+    return `<div class="day${d===TODAY?" today":""}"><h3>${esc(fmt(d))}<span>${d===TODAY?"اليوم · ":""}${attendable(d)?(c?`حضّرنا: ${esc(BIRDS[c.idx]||"")}`:(d<=TODAY&&d>=START?"ما أحد حضّرنا":"")):"تحضير للاختبار"}</span></h3>${byDay[d].map(r=>`<div class="it ${r[4]}"><time>${esc(r[1])}</time><div><div class="t" dir="ltr" style="text-align:right">${esc(r[2])}</div>${r[3]?`<div class="w">${esc(r[3])}</div>`:""}</div></div>`).join("")}</div>`}).join("");
+}
+$("weeks").onclick=e=>{const b=e.target.closest("[data-w]");if(b){week=+b.dataset.w;sched()}};
+$("roll").onclick=async e=>{
+  const z=e.target.closest("[data-z]");if(z){$("dlgImg").src=z.src;$("dlg").showModal();return}
+  const d=e.target.closest("[data-del]");if(d&&db){try{await db.del(d.dataset.del)}catch(err){$("msg").textContent="ما قدرنا نلغي التحضير."}}
+};
+$("dlg").onclick=()=>$("dlg").close();
+
+async function shrink(file){
+  const bmp=await createImageBitmap(file);const k=Math.min(1,900/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  for(const q of [.75,.6,.45]){const u=c.toDataURL("image/jpeg",q);if(u.length<900000)return u}
+  throw new Error("too big");
+}
+$("ck").onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const v=$("who").value;const msg=$("msg");
+  if(v===""){msg.textContent="اختر اسمك أول.";return}
+  if(!db||!me){msg.textContent="سجّل دخول بقوقل أول.";return}
+  const D=$("day").value;if(!D){msg.textContent="اختر اليوم.";return}
+  const idx=+v,id=D;
+  {const o=rows.find(r=>r.id===id);if(o&&!admin&&o.idx!==idx){msg.textContent=`${fmt(D)} مسجل باسم طير شلوى ${BIRDS[o.idx]||""}. التعديل بس عند المشرف عبدالله الناصر.`;return}
+  if(o&&confirmId!==id){if(o.idx===idx&&!$("pic").files[0]){msg.textContent=`هذا اليوم مسجل باسمك من قبل، كفو.`;return}confirmId=id;msg.textContent=`${fmt(D)} مسجل باسم طير شلوى ${BIRDS[o.idx]||""}. اضغط الزر مرة ثانية عشان تعدّله.`;return}}
+  confirmId=null;
+  busy=true;$("goBtn").disabled=true;msg.textContent="جاري التحضير…";
+  try{
+    let photo=null;const f=$("pic").files[0];
+    if(f){msg.textContent="جاري تجهيز الصورة…";try{photo=await shrink(f)}catch(e){msg.textContent="ما قدرنا نقرأ الصورة، بنحضّر بدونها."}}
+    await db.set(id,{date:D,idx,at:Date.now(),by:me,photo});
+    msg.textContent=`تم! طير شلوى ${BIRDS[idx]} حضّرنا ${D===TODAY?"اليوم":fmt(D)}، كفو.`;$("pic").value="";
+  }catch(err){msg.textContent="صار خطأ وما انحفظ التحضير. جرّب مرة ثانية."}
+  busy=false;$("goBtn").disabled=!PICK.length;
+};
+
+render();sched();
+(async()=>{
+  const C=window.SHALWA||{};
+  if(!C.firebase||!C.firebase.apiKey){$("msg").textContent="الموقع ما انربط بـ Firebase لين الحين.";$("login").hidden=true;return}
+  const V="https://www.gstatic.com/firebasejs/10.14.1/";
+  const [{initializeApp},A,F]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+  const app=initializeApp(C.firebase),auth=A.getAuth(app),fs=F.getFirestore(app),col=F.collection(fs,"checkins");
+  db={set:(id,o)=>F.setDoc(F.doc(fs,"checkins",id),o),del:id=>F.deleteDoc(F.doc(fs,"checkins",id))};
+  const ADM=(C.admins||[]).map(x=>x.toLowerCase());
+  $("login").onclick=async()=>{const p=new A.GoogleAuthProvider();
+    try{await A.signInWithPopup(auth,p)}catch(e){if(/popup|not-supported/.test(e.code||""))A.signInWithRedirect(auth,p);else $("msg").textContent="ما قدرنا ندخلك، جرّب مرة ثانية."}};
+  $("logout").onclick=()=>A.signOut(auth);
+  let unsub=null;
+  A.onAuthStateChanged(auth,u=>{
+    me=u?u.uid:null;admin=!!u&&ADM.includes((u.email||"").toLowerCase());
+    $("adm").hidden=!admin;$("login").hidden=!!u;$("acct").hidden=!u;$("acctName").textContent=u?(u.displayName||u.email||""):"";
+    if(unsub){unsub();unsub=null}
+    if(!u){rows=[];render();sched();$("msg").textContent="سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
+    $("msg").textContent="";
+    const timer=setTimeout(()=>{$("rollNote").textContent+=" (التحميل متأخر…)"},10000);
+    unsub=F.onSnapshot(col,snap=>{clearTimeout(timer);
+      rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>typeof r.date==="string"&&Number.isInteger(r.idx));
+      render();sched();
+    },()=>{clearTimeout(timer);$("rollNote").textContent="ما قدرنا نحمّل التحضير. تأكد إن حسابك مسموح له."});
+  });
+})().catch(()=>{$("msg").textContent="ما قدرنا نشغّل Firebase."});
+}
+</script>
+</body>
+</html>
