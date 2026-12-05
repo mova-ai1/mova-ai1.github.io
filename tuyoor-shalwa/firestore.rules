@@ -43,8 +43,9 @@ service cloud.firestore {
     match /profiles/{id} {
       allow read: if true;
       allow write: if member() && id == string(mine())
-        && request.resource.data.keys().hasOnly(['bio', 'at'])
-        && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
+        && request.resource.data.keys().hasOnly(['bio', 'at', 'photo'])
+        && (!request.resource.data.keys().hasAny(['bio']) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 200))
+        && (!request.resource.data.keys().hasAny(['photo']) || (request.resource.data.photo is string && request.resource.data.photo.size() < 300000))
         && request.resource.data.at is int;
     }
     match /votes/{id} {

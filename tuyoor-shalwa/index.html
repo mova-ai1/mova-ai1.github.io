@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>طيور شلوى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Aref+Ruqaa:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 /* VOICE: proud, playful brotherhood roll-call; loud headline, tidy roll.
    IDEA: a flock's roll-call board — each brother is a bird in the V; the leader flies gold.
    PICTURE: a falconer in shemagh with a falcon on his fist against a desert sunset, gold title in the sky.
-   COLOUR and TYPE: wine #4a0f22 dominant, warm white support, gold #f2b632 accent, coral for late; Lalezar + IBM Plex Sans Arabic.
+   COLOUR and TYPE: wine #4a0f22 dominant, warm white support, gold #f2b632 accent, coral for late; Cairo (Lalezar only for the logo).
    LAYOUT: hero with check-in card, then today's roll, leaderboard, full term schedule. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf6f3,#1a070e);--ink:light-dark(#2a0c16,#f7ece8);--mute:light-dark(#7a5a63,#bf9ea7);--card:light-dark(#fff,#2a0f19);--line:light-dark(#ecdcd6,#43202b);--wine:#4a0f22;--gold:#f2b632;--coral:#ef5b4c;--ok:#2f9e6b}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f3,#1a070e);--ink:light-dark(#2a0c16,#f7ece8);--mute:light-dark(#66464f,#c9aab3);--card:light-dark(#fff,#2a0f19);--line:light-dark(#ecdcd6,#43202b);--wine:#4a0f22;--gold:#f2b632;--coral:#ef5b4c;--ok:#2f9e6b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2{font-family:Lalezar,"IBM Plex Sans Arabic",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cairo,sans-serif;font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
@@ -46,12 +46,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .x{margin-inline-start:auto;background:none;color:var(--mute);font-size:14px;padding:6px 8px;min-height:36px}
 .board{display:grid;gap:8px}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.rk{font-family:Lalezar,sans-serif;font-size:28px;text-align:center;color:var(--mute)}
+.rk{font-weight:800;font-size:28px;text-align:center;color:var(--mute)}
 .row.top1{background:linear-gradient(90deg,rgba(242,182,50,.25),var(--card));border-color:var(--gold)}.row.top1 .rk{color:var(--gold)}
 .row.bad{border-color:rgba(239,91,76,.5)}
-.tt{font-size:14px;color:var(--mute)}.row.top1 .tt,.row.top2 .tt,.row.top3 .tt{color:#b07d10}.row.bad .tt{color:var(--coral)}
+.tt{font-size:15px;color:var(--mute)}.row.top1 .tt,.row.top2 .tt,.row.top3 .tt{color:#b07d10}.row.bad .tt{color:var(--coral)}
 .bar{height:6px;background:var(--line);border-radius:4px;margin-top:6px}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
-.pts{font-family:Lalezar,sans-serif;font-size:26px;white-space:nowrap}
+.pts{font-weight:800;font-size:26px;white-space:nowrap}
 .weeks{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
 .weeks button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .weeks button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
@@ -63,7 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .it time{font-weight:700;white-space:nowrap;direction:ltr;text-align:right}
 .it.e .t{color:var(--coral);font-weight:700}.it.x{color:var(--mute)}
 .it .w{color:var(--mute);font-size:14px}
-.note{font-size:14px;color:var(--mute)}
+.note{font-size:15px;color:var(--mute)}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:18px}
 .cell{border-radius:12px;padding:8px 10px;border:1px solid var(--line);background:var(--card);font-size:14px;line-height:1.35}
 .cell b{display:block;font-size:13px;color:var(--mute);font-weight:600}
@@ -76,16 +76,18 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .nav a{color:#fff4ef;text-decoration:none;padding:8px 12px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:15px}
 .nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14)}
 [id]{scroll-margin-top:64px}
-.team{overflow-x:auto;border-radius:18px}
-.team figure{position:relative;margin:0;min-width:760px;container-type:inline-size}
+.team figure{position:relative;margin:0;container-type:inline-size}
 .team img{display:block;width:100%;height:auto;border-radius:18px}
 .spot{position:absolute;width:0;height:0;text-decoration:none;color:#2b0713}
 .spot .ring{position:absolute;width:6.6cqw;height:8.2cqw;left:-3.3cqw;top:-4.3cqw;border-radius:50%;border:3px solid transparent;transition:border-color .2s,box-shadow .2s}
-.spot .nm{position:absolute;top:4.4cqw;left:0;translate:-50% 0;background:rgba(255,255,255,.92);border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:background .2s,scale .2s,opacity .2s}
+.spot .nm{position:absolute;top:4.4cqw;left:0;translate:-50% 0;opacity:0;pointer-events:none;background:var(--gold);border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:background .2s,scale .2s,opacity .2s}
 .spot:hover .ring,.spot:focus-visible .ring,.spot.on .ring{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,182,50,.35)}
-.spot:hover .nm,.spot:focus-visible .nm,.spot.on .nm{background:var(--gold);scale:1.08;opacity:1}
-.spot.ghost .ring{border:2px dashed rgba(255,255,255,.75)}
-.team.hide .nm{opacity:0}
+.spot:hover .nm,.spot:focus-visible .nm,.spot.on .nm{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:4px 14px;font-weight:600}
+.chips button.on{background:var(--gold);color:#2b0713;border-color:var(--gold)}
+.upl{display:inline-block;margin:8px 0 0;font-weight:600;color:var(--wine);cursor:pointer;text-decoration:underline}
+section.band{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .2s,box-shadow .2s}
 .pc.on,.pc:target{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,182,50,.3)}
@@ -93,7 +95,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .face{width:88px;height:88px;border-radius:50%;background:var(--line) url(team.jpg) no-repeat;float:inline-start;margin-inline-end:12px;display:grid;place-items:center;font-size:42px}
 .pc p{margin:8px 0 0;clear:both}
 .badge{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;margin:2px 2px 2px 0}.badge.gold{background:var(--gold);color:#2b0713}
-.stat{font-size:14px;color:var(--mute)}
+.stat{font-size:15px;color:var(--mute)}
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
 .pane{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .pane input[type=file]{color:var(--ink)}
@@ -103,15 +105,30 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 .lec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
 .lec label{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 12px;font-weight:400;min-height:44px}
 .lec input{width:20px;height:20px;accent-color:var(--wine)}
-.joke q{font-size:19px;font-weight:600}.joke.best{border-color:var(--gold);background:linear-gradient(90deg,rgba(242,182,50,.2),var(--card))}
+/* سبورة الذبات: طباشير على سبورة خضراء */
+.chalkboard{background:#23402f radial-gradient(120% 90% at 30% 20%,#2e5a40,#1b3326);border:14px solid #8a5a2b;border-radius:12px;box-shadow:inset 0 0 50px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.25);padding:clamp(16px,3vw,30px);color:#f2f0e6;margin-top:12px}
+.chalk{padding:14px 0;border-bottom:2px dashed rgba(242,240,230,.25)}.chalk:last-child{border-bottom:0}
+.chalk q{font-family:"Aref Ruqaa",Cairo,serif;font-size:clamp(22px,3vw,30px);line-height:1.5;text-shadow:0 0 1px rgba(255,255,255,.7),0 0 6px rgba(255,255,255,.15)}
+.chalk .who{color:#cfe0d2;font-size:15px;margin-top:4px}
+.chalk.best q{color:#ffe98a}.chalk .star{display:inline-block;color:#ffe98a;font-weight:700;font-size:14px;border:1.5px solid #ffe98a;border-radius:999px;padding:0 10px;margin-bottom:6px}
+.chalkboard .like{background:rgba(255,255,255,.14);color:#fff}.chalkboard .like[aria-pressed=true]{background:#ffe98a;color:#1b3326}.chalkboard .x{color:#cfe0d2}
+.chalkboard .past{margin-top:16px;padding-top:12px;border-top:3px double rgba(242,240,230,.35);font-size:15px;color:#cfe0d2}
+.chalkboard .empty{font-family:"Aref Ruqaa",Cairo,serif;font-size:24px;text-align:center;opacity:.85}
 .acts{display:flex;gap:8px;align-items:center;margin-top:6px}
 .like{background:var(--line);color:var(--ink);min-height:40px;padding:4px 14px}.like[aria-pressed=true]{background:var(--gold);color:#2b0713}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.ph{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}.ph figcaption{padding:8px 12px}
-.ph .badge{position:absolute;top:8px;inset-inline-start:8px}
+/* سبورة الذكريات: صور بولارويد مدبّسة على فلّين */
+.corkboard{background-color:#c8955c;background-image:radial-gradient(circle at 20% 30%,rgba(120,70,30,.3) 0 1.5px,transparent 2.5px),radial-gradient(circle at 70% 60%,rgba(255,230,190,.3) 0 1.5px,transparent 2.5px);background-size:18px 18px,22px 22px;border:14px solid #6b4423;border-radius:12px;box-shadow:inset 0 0 40px rgba(60,30,10,.4),0 10px 24px rgba(0,0,0,.25);padding:clamp(18px,3vw,34px);margin-top:12px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}
+.ph{position:relative;margin:0;background:#fffdf8;padding:10px 10px 12px;box-shadow:0 6px 14px rgba(40,20,5,.35);rotate:-2deg;transition:rotate .25s,scale .25s}
+.ph:nth-child(2n){rotate:2deg}.ph:nth-child(3n){rotate:-1deg}.ph:hover{rotate:0deg;scale:1.03;z-index:1}
+.ph::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a80,#c62828);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in}
+.ph figcaption{color:#2a1a10;padding-top:8px}.ph .cap{display:block;font-family:"Aref Ruqaa",Cairo,serif;font-size:21px;line-height:1.4}.ph .by{font-size:13px;color:#7a6050}
+.ph .badge{position:absolute;top:16px;inset-inline-start:16px}
+.corkboard .empty{font-family:"Aref Ruqaa",Cairo,serif;font-size:24px;text-align:center;color:#3b2412}
+@media(prefers-reduced-motion:reduce){.ph{transition:none}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:220px;order:-1}}
-@media(prefers-reduced-motion:no-preference){#falcon{animation:soar 4s ease-in-out infinite alternate}@keyframes soar{to{translate:0 -8px}}#flock{animation:fly 6s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(-14px,-10px)}}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -170,19 +187,20 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
           </g>
           <path d="M120 96 H178 M222 96 H280" stroke="#f2b632" stroke-width="1.5" opacity=".8"/>
           <path d="M200 90 L206 96 L200 102 L194 96Z" fill="#f2b632"/>
-          <text x="200" y="120" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="600" font-size="12.5" fill="#ffe7c2" opacity=".9">أفضل قروب فيكِ يا جامعة الإمام عبدالرحمن بن فيصل</text>
+          <text x="200" y="120" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="600" font-size="12.5" fill="#ffe7c2" opacity=".9">أفضل قروب فيكِ يا جامعة الإمام عبدالرحمن بن فيصل</text>
           <path d="M0 262 C90 252 170 268 260 264 C320 260 360 254 400 258 V300 H0Z" fill="#2b0713"/>
         </g>
       </svg>
     </div>
   </div>
 </header>
-<nav class="nav" aria-label="أقسام الموقع"><a href="#flock">الطيور</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#pics">صور السنة</a><a href="#sched-s" class="priv" hidden>الجدول</a></nav>
+<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">الطيور</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#pics">صور السنة</a><a href="#sched-s" class="priv" hidden>الجدول</a></nav>
 
-<section class="band" id="flock"><div class="wrap">
+<section class="band" id="birds"><div class="wrap">
   <h2>تعرّف على الطيور</h2>
-  <p class="note">مرّر على أي وجه أو اضغط عليه يوديك لبطاقته. بالجوال اسحب الصورة يمين ويسار. <button type="button" class="x" id="namesBtn" aria-pressed="false">أخفِ الأسماء</button></p>
-  <div class="team" id="team"><figure><img src="team.jpg" alt="طيور شلوى مع بعض" width="1280" height="720"><div id="spots"></div></figure></div>
+  <p class="note">مرّر على أي وجه (أو اضغط عليه بالجوال) ويطلع لك اسمه، أو اختر اسم من تحت الصورة.</p>
+  <div class="team" id="team"><figure><img src="team.jpg" alt="طيور شلوى مع بعض" width="1280" height="720" decoding="async"><div id="spots"></div></figure></div>
+  <div class="chips" id="chips" aria-label="وين فلان بالصورة؟"></div>
   <h2 style="margin-top:28px">ألقاب الشهر</h2>
   <div class="pane" id="titles"></div>
   <div class="people" id="people"></div>
@@ -212,7 +230,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 </div></section>
 
 <section class="band priv" id="sched-s" hidden style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
-  <h2>محاضرات الترم — Renal Module</h2>
+  <h2>الجدول الجاي — Renal Module</h2>
   <p class="note">من جدول الطلاب (Male) للفصل الأول 2026–2027. الأسبوع 19 مكتوب بالجدول 2026 والصحيح يناير 2027. إجازة منتصف السنة من 8 إلى 16 يناير.</p>
   <div class="weeks" id="weeks"></div>
   <div id="sched"></div>
@@ -228,9 +246,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   </form>
   <div class="msg" id="jmsg" role="status" style="color:var(--mute)"></div>
   <p class="stat" id="jlogin">تنزيل الذبات والضحك عليها للطيور بس.</p>
-  <div id="jlist"></div>
-  <h2 style="margin-top:28px;font-size:26px">ذبات الشهور اللي فاتت</h2>
-  <div id="jpast"><p class="stat">لسّا ما خلص شهر.</p></div>
+  <div class="chalkboard"><div id="jlist"></div><div class="past"><b>أبطال الشهور اللي فاتت</b><div id="jpast">لسّا ما خلص شهر.</div></div></div>
 </div></section>
 
 <section class="band" id="pics" style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
@@ -243,7 +259,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   </form>
   <div class="msg" id="pmsg" role="status" style="color:var(--mute)"></div>
   <p class="stat" id="plogin">رفع الصور والتصويت عليها للطيور بس.</p>
-  <div class="photos" id="plist"></div>
+  <div class="corkboard"><div class="photos" id="plist"></div></div>
 </div></section>
 
 <dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
@@ -343,11 +359,13 @@ function render(){
     const late=b.days?"":`<span class="late">متأخر — وجب التحضير</span> · `;
     return `<div class="row ${cls}"><div class="rk">${k+1}</div><div><div class="n"><b>طير شلوى ${esc(b.n)}</b></div><div class="tt">${late}${title?esc(title)+" · ":""}حضّرنا ${b.days} مرة · ${b.pics} صورة</div><div class="bar"><i style="width:${b.pts/max*100}%"></i></div></div><div class="pts">${b.pts}</div></div>`}).join("");
 }
-let week=WEEKS.reduce((w,x)=>x[1]<=TODAY?x[0]:w,14);
+const wEnd=st=>ymd(new Date(parse(st).getTime()+6*864e5));
+const UP=([n,st])=>DAYS.some(d=>d>=st&&d<=wEnd(st)&&d>=TODAY); // الأسابيع اللي باقي فيها أيام
+let week=(WEEKS.find(UP)||WEEKS[WEEKS.length-1])[0];
 function sched(){
-  $("weeks").innerHTML=WEEKS.map(([n])=>`<button type="button" aria-pressed="${n===week}" data-w="${n}">الأسبوع ${n}</button>`).join("");
+  $("weeks").innerHTML=WEEKS.filter(UP).map(([n])=>`<button type="button" aria-pressed="${n===week}" data-w="${n}">الأسبوع ${n}</button>`).join("");
   const start=WEEKS.find(w=>w[0]===week)[1];const end=ymd(new Date(parse(start).getTime()+6*864e5));
-  $("sched").innerHTML=DAYS.filter(d=>d>=start&&d<=end).map(d=>{const c=rows.filter(r=>r.date===d).map(r=>BIRDS[r.idx]||"").join("، ");
+  $("sched").innerHTML=(DAYS.filter(d=>d>=start&&d<=end&&d>=TODAY).length?"":`<p class="note">خلص الترم 🎉</p>`)+DAYS.filter(d=>d>=start&&d<=end&&d>=TODAY).map(d=>{const c=rows.filter(r=>r.date===d).map(r=>BIRDS[r.idx]||"").join("، ");
     return `<div class="day${d===TODAY?" today":""}"><h3>${esc(fmt(d))}<span>${d===TODAY?"اليوم · ":""}${attendable(d)?(c?`حضّرنا: ${esc(c)}`:(d<=TODAY&&d>=START?"ما أحد حضّرنا":"")):"تحضير للاختبار"}</span></h3>${byDay[d].map(r=>`<div class="it ${r[4]}"><time>${esc(r[1])}</time><div><div class="t" dir="ltr" style="text-align:right">${esc(r[2])}</div>${r[3]?`<div class="w">${esc(r[3])}</div>`:""}</div></div>`).join("")}</div>`}).join("");
 }
 $("weeks").onclick=e=>{const b=e.target.closest("[data-w]");if(b){week=+b.dataset.w;sched()}};
@@ -385,7 +403,7 @@ $("ck").onsubmit=async e=>{
 // ---- الطيور، الألقاب، التشيك ليست، الذبات، الصور ----
 const FACES=[[580,82],[882,78],[805,362],null,[175,295],[405,88],[622,358],[440,348],[258,72],[728,92],[995,352]]; // مكان وجه كل طير في team.jpg (1280×720)، بنفس ترتيب BIRDS
 const PICS={3:"ahmad.jpg"}; // صورة خاصة للي ما طلع بصورة الطيور (أحمد يحب المرموط)
-const GHOST=[1100,250],TITLES=["ادفرنا","المطزطز"],MONTH=TODAY.slice(0,7);
+const TITLES=["ادفرنا","المطزطز"],MONTH=TODAY.slice(0,7);
 const LECS=S.filter(r=>r[4]==="l").map(r=>({k:r[0]+" "+r[1],d:r[0],t:r[2]}));
 let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[];
 const nm=i=>"طير شلوى "+(BIRDS[i]||"");
@@ -393,13 +411,15 @@ const likes=o=>Object.keys(o.likes||{}).length;
 const byLikes=(a,b)=>likes(b)-likes(a)||b.at-a.at;
 const opts=sel=>BIRDS.map((n,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(nm(i))}</option>`).join("");
 const gate=()=>document.querySelectorAll(".priv").forEach(e=>e.hidden=mine===null);
-$("spots").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i]||GHOST;
-  return `<a class="spot${FACES[i]?"":" ghost"}" href="#p${i}" data-i="${i}" style="left:${f[0]/12.8}%;top:${f[1]/7.2}%"><span class="ring"></span><span class="nm">${FACES[i]?"":"👻 "}${esc(n)}</span></a>`}).join("");
-const hi=i=>document.querySelectorAll("[data-i]").forEach(e=>e.classList.toggle("on",e.dataset.i===i));
-for(const id of ["spots","people"]){const el=$(id),f=e=>{const t=e.target.closest("[data-i]");hi(t?t.dataset.i:"")};
+$("spots").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i];
+  return f?`<a class="spot" href="#p${i}" data-i="${i}" style="left:${f[0]/12.8}%;top:${f[1]/7.2}%"><span class="ring"></span><span class="nm">${esc(n)}</span></a>`:""}).join("");
+$("chips").innerHTML=BIRDS.map((n,i)=>FACES[i]?`<button type="button" data-i="${i}">${esc(n)}</button>`:"").join("");
+let lit=null;const hi=i=>{if(i===lit)return;lit=i;document.querySelectorAll("[data-i]").forEach(e=>e.classList.toggle("on",e.dataset.i===i))};
+let pre=null,touch=false;$("spots").addEventListener("pointerdown",e=>{touch=e.pointerType!=="mouse";pre=lit});
+$("spots").onclick=e=>{const t=e.target.closest(".spot");if(t&&touch&&pre!==t.dataset.i){e.preventDefault();hi(t.dataset.i)}}; // باللمس: أول ضغطة تطلع الاسم، الثانية توديك للبطاقة
+$("chips").onclick=e=>{const t=e.target.closest("[data-i]");if(t)hi(t.dataset.i)};
+for(const id of ["spots","chips","people"]){const el=$(id),f=e=>{const t=e.target.closest("[data-i]");hi(t?t.dataset.i:"")};
   el.addEventListener("mouseover",f);el.addEventListener("focusin",f);el.addEventListener("mouseleave",()=>hi(""))}
-{const t=$("team");t.scrollLeft=-(t.scrollWidth-t.clientWidth)/2} // ابدأ من نص الصورة بالجوال
-$("namesBtn").onclick=()=>{const h=$("team").classList.toggle("hide");$("namesBtn").setAttribute("aria-pressed",h);$("namesBtn").textContent=h?"أظهر الأسماء":"أخفِ الأسماء"};
 function winners(){ // لقب الشهر لأكثر واحد جاه أصوات هالشهر
   return TITLES.map((t,k)=>{const c={};for(const v of votes){const p=v.month===MONTH&&v.picks?v.picks[k]:null;if(Number.isInteger(p)&&BIRDS[p])c[p]=(c[p]||0)+1}
     const b=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return b?{i:+b[0],n:b[1]}:null})}
@@ -410,14 +430,15 @@ function renderFlock(){
     return `<div class="tl"><b>${esc(t)} هالشهر:</b> ${w?`${esc(nm(w.i))} <span class="stat">(${w.n} صوت)</span>`:`<span class="stat">ما أحد صوّت</span>`}${inn?`<label class="sr" for="v${k}">صوتك لـ${esc(t)}</label><select id="v${k}"><option value="">صوتك؟</option>${opts(sel)}</select>`:""}</div>`}).join("")
     +(inn?`<button type="button" class="go btn" id="voteBtn">صوّت</button>`:`<p class="stat">التصويت للطيور بس.</p>`);
   $("people").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i],s=.75,P=Object.values(prog[i]||{});
-    const face=f?` style="background-position:${44-f[0]*s}px ${44-f[1]*s}px;background-size:${1280*s}px auto"`:PICS[i]?` style="background-image:url(${PICS[i]});background-size:cover;background-position:center"`:"";
+    const own=profiles[i]&&okPic(profiles[i].photo)?profiles[i].photo:PICS[i];
+    const face=own?` style="background-image:url(${esc(own)});background-size:cover;background-position:center"`:f?` style="background-position:${44-f[0]*s}px ${44-f[1]*s}px;background-size:${1280*s}px auto"`:"";
     const bio=(profiles[i]&&profiles[i].bio)||"";
-    return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f||PICS[i]?"":"👻"}</div>
-      <h3>${esc(n)}</h3>${f?"":`<span class="badge">الرجل الخفي</span>`}${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
+    return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f||own?"":"🐦"}</div>
+      <h3>${esc(n)}</h3>${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
       <div class="stat">قال ${jokes.filter(j=>j.who===i).length} ذبة</div>
       ${inn?`<div class="stat">حضّر ${rows.filter(r=>r.idx===i).length} مرة · ذاكر ${P.filter(v=>v>=1).length} وراجع ${P.filter(v=>v>=2).length} من ${LECS.length} محاضرة</div>`:""}
       <p>${bio?esc(bio):`<span class="stat">ما كتب نبذة لين الحين.</span>`}</p>
-      ${i===mine?`<label for="bio">نبذتك</label><input type="text" id="bio" maxlength="160" value="${esc(bio)}"><button type="button" class="go btn" id="bioBtn">احفظ</button>`:""}</article>`}).join("");
+      ${i===mine?`<label class="upl">غيّر صورتك<input type="file" accept="image/*" id="avIn" hidden></label><label for="bio">نبذتك</label><input type="text" id="bio" maxlength="160" value="${esc(bio)}"><button type="button" class="go btn" id="bioBtn">احفظ</button>`:""}</article>`}).join("");
 }
 function renderCheck(){
   const N=LECS.length,st=p=>{let a=0,b=0;for(const l of LECS){const v=(p||{})[l.k]||0;if(v>=1)a++;if(v>=2)b++}return{a,b}};
@@ -435,14 +456,14 @@ const act=(c,o,ic)=>{const me=mine!==null,on=!!(me&&o.likes&&o.likes[mine]);
   return `<div class="acts"><button type="button" class="like" data-like="${c}/${esc(o.id)}" aria-pressed="${on}"${me?"":" disabled"}>${ic} ${likes(o)}</button>${admin||(me&&o.by===mine)?`<button type="button" class="x" data-rm="${c}/${esc(o.id)}">امسح</button>`:""}</div>`};
 function renderJokes(){
   const inn=mine!==null;$("jform").hidden=!inn;$("jlogin").hidden=inn;
-  $("jlist").innerHTML=jokes.filter(j=>j.month===MONTH).sort(byLikes).map((j,k)=>`<div class="pane joke${k===0&&likes(j)?" best":""}">${k===0&&likes(j)?`<span class="badge gold">ذبة الشهر</span><br>`:""}<q>${esc(j.text)}</q><div class="stat">— ${esc(nm(j.who))}${j.by!==j.who?` · نزّلها ${esc(nm(j.by))}`:""}</div>${act("jokes",j,"😂")}</div>`).join("")||`<p class="stat">ما فيه ذبات هالشهر. يلا يا طيور!</p>`;
+  $("jlist").innerHTML=jokes.filter(j=>j.month===MONTH).sort(byLikes).map((j,k)=>{const b=k===0&&likes(j);return `<div class="chalk${b?" best":""}">${b?`<span class="star">⭐ ذبة الشهر</span><br>`:""}<q>${esc(j.text)}</q><div class="who">— ${esc(nm(j.who))}${j.by!==j.who?` · نزّلها ${esc(nm(j.by))}`:""}</div>${act("jokes",j,"😂")}</div>`}).join("")||`<p class="empty">السبورة فاضية… يلا يا طيور!</p>`;
   const past={};for(const j of jokes)if(j.month<MONTH&&(!past[j.month]||byLikes(j,past[j.month])<0))past[j.month]=j;
   const pm=Object.keys(past).sort().reverse();
-  $("jpast").innerHTML=pm.map(m=>`<div class="pane"><b>${esc(m)}</b> · <q>${esc(past[m].text)}</q> <span class="stat">— ${esc(nm(past[m].who))} · 😂 ${likes(past[m])}</span></div>`).join("")||`<p class="stat">لسّا ما خلص شهر.</p>`;
+  $("jpast").innerHTML=pm.map(m=>`<div>${esc(m)}: «${esc(past[m].text)}» — ${esc(nm(past[m].who))} · 😂 ${likes(past[m])}</div>`).join("")||"لسّا ما خلص شهر.";
 }
 function renderPics(){
   const inn=mine!==null;$("pform").hidden=!inn;$("plogin").hidden=inn;
-  $("plist").innerHTML=pics.filter(p=>okPic(p.img)).sort(byLikes).map((p,k)=>`<figure class="ph">${k<3&&likes(p)?`<span class="badge gold">صورة السنة #${k+1}</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.cap||"صورة من طيور شلوى")}" data-z loading="lazy"><figcaption>${esc(p.cap||"")} <span class="stat">رفعها ${esc(nm(p.by))}</span>${act("photos",p,"❤️")}</figcaption></figure>`).join("")||`<p class="stat">ما فيه صور لين الحين.</p>`;
+  $("plist").innerHTML=pics.filter(p=>okPic(p.img)).sort(byLikes).map((p,k)=>`<figure class="ph">${k<3&&likes(p)?`<span class="badge gold">🏆 صورة السنة #${k+1}</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.cap||"صورة من طيور شلوى")}" data-z loading="lazy"><figcaption>${p.cap?`<span class="cap">${esc(p.cap)}</span>`:""}<span class="by">رفعها ${esc(nm(p.by))}</span>${act("photos",p,"❤️")}</figcaption></figure>`).join("")||`<p class="empty">علّقوا أول ذكرى هنا 📌</p>`;
 }
 const renderAll=()=>{renderFlock();renderCheck();renderJokes();renderPics()};
 for(const id of ["jlist","plist"])$(id).onclick=async e=>{
@@ -464,7 +485,13 @@ $("titles").onclick=async e=>{if(e.target.id!=="voteBtn"||!FB||mine===null)retur
   const picks={};TITLES.forEach((t,k)=>{const v=$("v"+k).value;if(v!=="")picks[k]=+v});
   try{await FB.setDoc(FB.doc(fsdb,"votes",MONTH+"_"+mine),{month:MONTH,picks,by:mine})}catch(err){e.target.textContent="ما زبط، جرّب مرة ثانية"}};
 $("people").onclick=async e=>{if(e.target.id!=="bioBtn"||!FB||mine===null)return;
-  try{await FB.setDoc(FB.doc(fsdb,"profiles",String(mine)),{bio:$("bio").value.trim().slice(0,160),at:Date.now()});e.target.textContent="تم ✓"}catch(err){e.target.textContent="ما زبط"}};
+  try{await FB.setDoc(FB.doc(fsdb,"profiles",String(mine)),{bio:$("bio").value.trim().slice(0,160),at:Date.now()},{merge:true});e.target.textContent="تم ✓"}catch(err){e.target.textContent="ما زبط"}};
+async function avatar(file){ // قص مربع من النص 320×320
+  const b=await createImageBitmap(file),m=Math.min(b.width,b.height),c=document.createElement("canvas");c.width=c.height=320;
+  c.getContext("2d").drawImage(b,(b.width-m)/2,(b.height-m)/2,m,m,0,0,320,320);return c.toDataURL("image/jpeg",.82)}
+$("people").onchange=async e=>{if(e.target.id!=="avIn"||!FB||mine===null)return;const f=e.target.files[0];if(!f)return;
+  const lab=e.target.parentElement;lab.firstChild.textContent="جاري رفع صورتك…";
+  try{await FB.setDoc(FB.doc(fsdb,"profiles",String(mine)),{photo:await avatar(f),at:Date.now()},{merge:true})}catch(err){lab.firstChild.textContent="ما انرفعت، جرّب صورة ثانية"}};
 
 render();sched();renderAll();
 (async()=>{
