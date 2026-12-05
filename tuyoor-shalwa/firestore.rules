@@ -61,14 +61,21 @@ service cloud.firestore {
         && request.resource.data.likes.diff(resource.data.likes).affectedKeys().hasOnly([string(mine())])
         && request.resource.data.likes.get(string(mine()), true) == true;
     }
+    // a 🤮 vote on a joke only adds/removes the voter's own key in the boos map
+    function booOnly() {
+      return member() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['boos'])
+        && request.resource.data.boos.diff(resource.data.get('boos', {})).affectedKeys().hasOnly([string(mine())])
+        && request.resource.data.boos.get(string(mine()), true) == true;
+    }
     match /jokes/{id} {
       allow read: if true;
-      allow create: if member() && request.resource.data.keys().hasOnly(['text', 'who', 'by', 'month', 'at', 'likes'])
+      allow create: if member() && request.resource.data.keys().hasOnly(['text', 'who', 'by', 'month', 'at', 'likes', 'boos'])
+        && (!request.resource.data.keys().hasAny(['boos']) || request.resource.data.boos == {})
         && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 280
         && request.resource.data.who is int && request.resource.data.who >= 0 && request.resource.data.who < 11
         && request.resource.data.by == mine() && request.resource.data.month is string
         && request.resource.data.at is int && request.resource.data.likes == {};
-      allow update: if likeOnly();
+      allow update: if likeOnly() || booOnly();
       allow delete: if isAdmin() || (member() && resource.data.by == mine());
     }
     match /photos/{id} {
