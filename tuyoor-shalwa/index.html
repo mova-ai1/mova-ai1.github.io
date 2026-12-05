@@ -86,7 +86,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:4px 14px;font-weight:600}
 .chips button.on{background:var(--gold);color:#2b0713;border-color:var(--gold)}
-.upl{display:inline-block;margin:8px 0 0;font-weight:600;color:var(--wine);cursor:pointer;text-decoration:underline}
+.upl{display:inline-flex;align-items:center;min-height:40px;margin:8px 0 0;padding:4px 16px;border-radius:12px;background:var(--gold);color:#2b0713;font-weight:700;cursor:pointer}.upl:focus-within{outline:3px solid var(--wine);outline-offset:2px}
 section.band{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .2s,box-shadow .2s}
@@ -440,7 +440,7 @@ function renderFlock(){
       <div class="stat">قال ${jokes.filter(j=>j.who===i).length} ذبة</div>
       ${inn?`<div class="stat">حضّر ${rows.filter(r=>r.idx===i).length} مرة · ذاكر ${P.filter(v=>v>=1).length} وراجع ${P.filter(v=>v>=2).length} من ${LECS.length} محاضرة</div>`:""}
       <p>${bio?esc(bio):`<span class="stat">ما كتب نبذة لين الحين.</span>`}</p>
-      ${i===mine?`<label class="upl">غيّر صورتك<input type="file" accept="image/*" id="avIn" hidden></label><label for="bio">نبذتك</label><input type="text" id="bio" maxlength="160" value="${esc(bio)}"><button type="button" class="go btn" id="bioBtn">احفظ</button>`:""}</article>`}).join("");
+      ${i===mine?`<label class="upl">📷 غيّر صورتك<input type="file" accept="image/*" id="avIn" hidden></label><label for="bio">نبذتك</label><input type="text" id="bio" maxlength="160" value="${esc(bio)}"><button type="button" class="go btn" id="bioBtn">احفظ</button>`:""}</article>`}).join("");
 }
 function renderCheck(){
   const N=LECS.length,st=p=>{let a=0,b=0;for(const l of LECS){const v=(p||{})[l.k]||0;if(v>=1)a++;if(v>=2)b++}return{a,b}};
