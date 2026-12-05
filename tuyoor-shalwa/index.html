@@ -248,14 +248,14 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 
 <section class="band" id="jokes"><div class="wrap">
   <h2>سبورة ذبات الشهر</h2>
-  <p class="note">نزّل الذبة باسم اللي قالها، والطيور تضحك عليها 😂. أكثر ذبة ضحّكت الشباب تاخذ الشهر.</p>
+  <p class="note">نزّل الذبة باسم اللي قالها، وطيور شلوى تضحك عليها 😂. أكثر ذبة ضحّكت الشباب تاخذ الشهر.</p>
   <form class="pane" id="jform" hidden>
     <label for="jtext">الذبة</label><textarea id="jtext" rows="2" maxlength="280" required></textarea>
     <label for="jwho">مين قالها؟</label><select id="jwho"></select>
     <button class="go btn" type="submit">نزّلها</button>
   </form>
   <div class="msg" id="jmsg" role="status" style="color:var(--mute)"></div>
-  <p class="stat" id="jlogin">تنزيل الذبات والضحك عليها للطيور بس.</p>
+  <p class="stat" id="jlogin">تنزيل الذبات والضحك عليها لطيور شلوى بس.</p>
   <div class="chalkboard"><div id="jlist"></div><div class="past"><b>أبطال الشهور اللي فاتت</b><div id="jpast">لسّا ما خلص شهر.</div></div></div>
   <h2 style="margin-top:30px">سبورة أخيس ذبة 🤮</h2>
   <p class="note">اضغطوا 🤮 على الذبة البايخة، وأكثر وحدة جاها 🤮 تنفضح هنا.</p>
@@ -271,7 +271,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
     <button class="go btn" type="submit">ارفعها</button>
   </form>
   <div class="msg" id="pmsg" role="status" style="color:var(--mute)"></div>
-  <p class="stat" id="plogin">رفع الصور والتصويت عليها للطيور بس.</p>
+  <p class="stat" id="plogin">رفع الصور والتصويت عليها لطيور شلوى بس.</p>
   <div class="corkboard"><div class="photos" id="plist"></div></div>
 </div></section>
 
@@ -447,7 +447,7 @@ function renderFlock(){
   const W=winners(),inn=mine!==null,myv=votes.find(v=>v.month===MONTH&&v.by===mine);
   $("titles").innerHTML=TITLES.map((t,k)=>{const w=W[k],sel=myv&&myv.picks?myv.picks[k]:null;
     return `<div class="tl"><b>${esc(t)} هالشهر:</b> ${w?`${esc(nm(w.i))} <span class="stat">(${w.n} صوت)</span>`:`<span class="stat">ما أحد صوّت</span>`}${inn?`<label class="sr" for="v${k}">صوتك لـ${esc(t)}</label><select id="v${k}"><option value="">صوتك؟</option>${opts(sel)}</select>`:""}</div>`}).join("")
-    +(inn?`<button type="button" class="go btn" id="voteBtn">صوّت</button>`:`<p class="stat">التصويت للطيور بس.</p>`);
+    +(inn?`<button type="button" class="go btn" id="voteBtn">صوّت</button>`:`<p class="stat">التصويت لطيور شلوى بس.</p>`);
   $("pride").innerHTML=PRIDE.map(([i,t])=>`<a class="medal" href="#p${i}" style="text-decoration:none"><div class="face"${faceCss(i,120)} aria-hidden="true"></div><div><b>${esc(t)}</b><span>${esc(nm(i))}</span></div></a>`).join("");
   $("people").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i],P=Object.values(prog[i]||{}),own=profiles[i]&&okPic(profiles[i].photo)?profiles[i].photo:PICS[i],face=faceCss(i,88);
     const bio=(profiles[i]&&profiles[i].bio)||"";
@@ -475,7 +475,7 @@ const act=(c,o,ic)=>{const me=mine!==null,on=f=>!!(me&&o[f]&&o[f][mine]);
   return `<div class="acts">${btn("likes",ic,likes(o))}${c==="jokes"?btn("boos","🤮",boos(o)):""}${admin||(me&&o.by===mine)?`<button type="button" class="x" data-rm="${c}/${esc(o.id)}">امسح</button>`:""}</div>`};
 function renderJokes(){
   const inn=mine!==null;$("jform").hidden=!inn;$("jlogin").hidden=inn;
-  $("jlist").innerHTML=jokes.filter(j=>j.month===MONTH).sort(byLikes).map((j,k)=>{const b=k===0&&likes(j);return `<div class="chalk${b?" best":""}">${b?`<span class="star">⭐ ذبة الشهر</span><br>`:""}<q>${esc(j.text)}</q><div class="who">— ${esc(nm(j.who))}${j.by!==j.who?` · نزّلها ${esc(nm(j.by))}`:""}</div>${act("jokes",j,"😂")}</div>`}).join("")||`<p class="empty">السبورة فاضية… يلا يا طيور!</p>`;
+  $("jlist").innerHTML=jokes.filter(j=>j.month===MONTH).sort(byLikes).map((j,k)=>{const b=k===0&&likes(j);return `<div class="chalk${b?" best":""}">${b?`<span class="star">⭐ ذبة الشهر</span><br>`:""}<q>${esc(j.text)}</q><div class="who">— ${esc(nm(j.who))}${j.by!==j.who?` · نزّلها ${esc(nm(j.by))}`:""}</div>${act("jokes",j,"😂")}</div>`}).join("")||`<p class="empty">السبورة فاضية… يلا يا طيور شلوى!</p>`;
   const past={};for(const j of jokes)if(j.month<MONTH&&(!past[j.month]||byLikes(j,past[j.month])<0))past[j.month]=j;
   const pm=Object.keys(past).sort().reverse();
   const W=jokes.filter(j=>j.month===MONTH&&boos(j)).sort(byBoos).slice(0,3);
