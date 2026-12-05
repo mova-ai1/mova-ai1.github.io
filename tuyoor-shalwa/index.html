@@ -72,6 +72,44 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .cell.soon span{color:var(--mute)}.cell.now{outline:2px solid var(--gold)}
 dialog{border:0;border-radius:16px;padding:0;max-width:92vw;background:#000}dialog img{display:block;max-width:92vw;max-height:85vh}
 dialog::backdrop{background:rgba(0,0,0,.7)}
+.nav{position:sticky;top:0;z-index:5;background:var(--wine);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,10px)}
+.nav a{color:#fff4ef;text-decoration:none;padding:8px 12px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14)}
+[id]{scroll-margin-top:64px}
+.team{overflow-x:auto;border-radius:18px}
+.team figure{position:relative;margin:0;min-width:760px;container-type:inline-size}
+.team img{display:block;width:100%;height:auto;border-radius:18px}
+.spot{position:absolute;width:0;height:0;text-decoration:none;color:#2b0713}
+.spot .ring{position:absolute;width:6.6cqw;height:8.2cqw;left:-3.3cqw;top:-4.3cqw;border-radius:50%;border:3px solid transparent;transition:border-color .2s,box-shadow .2s}
+.spot .nm{position:absolute;top:4.4cqw;left:0;translate:-50% 0;background:rgba(255,255,255,.92);border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:background .2s,scale .2s,opacity .2s}
+.spot:hover .ring,.spot:focus-visible .ring,.spot.on .ring{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,182,50,.35)}
+.spot:hover .nm,.spot:focus-visible .nm,.spot.on .nm{background:var(--gold);scale:1.08;opacity:1}
+.spot.ghost .ring{border:2px dashed rgba(255,255,255,.75)}
+.team.hide .nm{opacity:0}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .2s,box-shadow .2s}
+.pc.on,.pc:target{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,182,50,.3)}
+.pc h3{margin:4px 0;font-size:18px}
+.face{width:88px;height:88px;border-radius:50%;background:var(--line) url(team.jpg) no-repeat;float:inline-start;margin-inline-end:12px;display:grid;place-items:center;font-size:42px}
+.pc p{margin:8px 0 0;clear:both}
+.badge{display:inline-block;background:var(--wine);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;margin:2px 2px 2px 0}.badge.gold{background:var(--gold);color:#2b0713}
+.stat{font-size:14px;color:var(--mute)}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.pane input[type=file]{color:var(--ink)}
+.btn{background:var(--wine);color:#fff;width:auto}
+.pane select{background:var(--card);color:var(--ink);border-color:var(--line)}
+.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.tl select{width:auto}
+.lec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.lec label{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 12px;font-weight:400;min-height:44px}
+.lec input{width:20px;height:20px;accent-color:var(--wine)}
+.joke q{font-size:19px;font-weight:600}.joke.best{border-color:var(--gold);background:linear-gradient(90deg,rgba(242,182,50,.2),var(--card))}
+.acts{display:flex;gap:8px;align-items:center;margin-top:6px}
+.like{background:var(--line);color:var(--ink);min-height:40px;padding:4px 14px}.like[aria-pressed=true]{background:var(--gold);color:#2b0713}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ph{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}.ph figcaption{padding:8px 12px}
+.ph .badge{position:absolute;top:8px;inset-inline-start:8px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:220px;order:-1}}
 @media(prefers-reduced-motion:no-preference){#falcon{animation:soar 4s ease-in-out infinite alternate}@keyframes soar{to{translate:0 -8px}}#flock{animation:fly 6s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(-14px,-10px)}}}
 </style>
@@ -83,12 +121,14 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
       <h1 class="sr">طيور شلوى</h1>
       <p>حيّاكم الله في عش طيور شلوى، صفوة طلاب كلية الطب بجامعة الإمام عبدالرحمن بن فيصل. سربٌ لا يتأخر، وإن تأخر فثمّة طيرٌ يحضّره. هنا يُسجَّل الوفاء، وتُحسب النقاط، ويُعرف السنافي من الردي.</p>
       <form class="ck" id="ck">
+        <div class="priv" hidden>
         <div id="todayLine">تحضير اليوم</div>
         <label for="day">أي يوم؟ (تقدر تختار يوم قبل للتعديل)</label>
         <select id="day"></select>
         <label for="pic">إثبات بالتصوير في الكلية (اختياري، +5 نقاط)</label>
         <input id="pic" type="file" accept="image/*">
         <button class="go" id="goBtn" type="submit">أنا حضّرت الشباب اليوم</button>
+        </div>
         <button type="button" class="go" id="login" style="background:#fff;color:#2b0713">دخول بحساب قوقل</button>
         <div class="msg" id="acct" hidden>داخل باسم <b id="acctName"></b> · <button type="button" class="x" id="logout" style="color:#ffe3a3">خروج</button></div>
         <div class="msg" id="msg" role="status"></div>
@@ -137,8 +177,18 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
     </div>
   </div>
 </header>
+<nav class="nav" aria-label="أقسام الموقع"><a href="#flock">الطيور</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#pics">صور السنة</a><a href="#sched-s" class="priv" hidden>الجدول</a></nav>
 
-<section class="band"><div class="wrap">
+<section class="band" id="flock"><div class="wrap">
+  <h2>تعرّف على الطيور</h2>
+  <p class="note">مرّر على أي وجه أو اضغط عليه يوديك لبطاقته. بالجوال اسحب الصورة يمين ويسار. <button type="button" class="x" id="namesBtn" aria-pressed="false">أخفِ الأسماء</button></p>
+  <div class="team" id="team"><figure><img src="team.jpg" alt="طيور شلوى مع بعض" width="1280" height="720"><div id="spots"></div></figure></div>
+  <h2 style="margin-top:28px">ألقاب الشهر</h2>
+  <div class="pane" id="titles"></div>
+  <div class="people" id="people"></div>
+</div></section>
+
+<section class="band priv" id="roll-s" hidden><div class="wrap">
   <h2 id="rollTitle">سرب اليوم</h2>
   <p class="note" id="rollNote"></p>
   <div class="grid" id="roll"></div>
@@ -147,17 +197,53 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   <div class="cal" id="cal"></div>
 </div></section>
 
-<section class="band" style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
+<section class="band priv" hidden style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
   <h2>أفضل طير في طيور شلوى</h2>
   <p class="note">10 نقاط لكل يوم تحضّر فيه الشباب، و+5 إذا فيه صورة إثبات. اللي ما حضّرنا ولا مرة: متأخر — وجب التحضير.</p>
   <div class="board" id="board"></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band priv" id="check" hidden><div class="wrap">
+  <h2>تشيك ليست الموديول</h2>
+  <p class="note">علّم على كل محاضرة: ذاكرتها ولا راجعتها. الكل يشوف وين وصل الثاني.</p>
+  <div class="board" id="prog"></div>
+  <div class="pane" id="lecs" style="margin-top:16px"></div>
+  <div class="msg" id="ckMsg" role="status" style="color:var(--coral)"></div>
+</div></section>
+
+<section class="band priv" id="sched-s" hidden style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
   <h2>محاضرات الترم — Renal Module</h2>
   <p class="note">من جدول الطلاب (Male) للفصل الأول 2026–2027. الأسبوع 19 مكتوب بالجدول 2026 والصحيح يناير 2027. إجازة منتصف السنة من 8 إلى 16 يناير.</p>
   <div class="weeks" id="weeks"></div>
   <div id="sched"></div>
+</div></section>
+
+<section class="band" id="jokes"><div class="wrap">
+  <h2>سبورة ذبات الشهر</h2>
+  <p class="note">نزّل الذبة باسم اللي قالها، والطيور تضحك عليها 😂. أكثر ذبة ضحّكت الشباب تاخذ الشهر.</p>
+  <form class="pane" id="jform" hidden>
+    <label for="jtext">الذبة</label><textarea id="jtext" rows="2" maxlength="280" required></textarea>
+    <label for="jwho">مين قالها؟</label><select id="jwho"></select>
+    <button class="go btn" type="submit">نزّلها</button>
+  </form>
+  <div class="msg" id="jmsg" role="status" style="color:var(--mute)"></div>
+  <p class="stat" id="jlogin">تنزيل الذبات والضحك عليها للطيور بس.</p>
+  <div id="jlist"></div>
+  <h2 style="margin-top:28px;font-size:26px">ذبات الشهور اللي فاتت</h2>
+  <div id="jpast"><p class="stat">لسّا ما خلص شهر.</p></div>
+</div></section>
+
+<section class="band" id="pics" style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
+  <h2>أفضل صور السنة</h2>
+  <p class="note">ارفعوا صوركم، وأكثر ثلاث صور عليها قلوب هي صور السنة.</p>
+  <form class="pane" id="pform" hidden>
+    <label for="pfile">الصورة</label><input id="pfile" type="file" accept="image/*" required>
+    <label for="pcap">وش القصة؟ (اختياري)</label><input id="pcap" type="text" maxlength="120">
+    <button class="go btn" type="submit">ارفعها</button>
+  </form>
+  <div class="msg" id="pmsg" role="status" style="color:var(--mute)"></div>
+  <p class="stat" id="plogin">رفع الصور والتصويت عليها للطيور بس.</p>
+  <div class="photos" id="plist"></div>
 </div></section>
 
 <dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
@@ -271,8 +357,8 @@ $("roll").onclick=async e=>{
 };
 $("dlg").onclick=()=>$("dlg").close();
 
-async function shrink(file){
-  const bmp=await createImageBitmap(file);const k=Math.min(1,900/Math.max(bmp.width,bmp.height));
+async function shrink(file,side=900){
+  const bmp=await createImageBitmap(file);const k=Math.min(1,side/Math.max(bmp.width,bmp.height));
   const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
   c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
   for(const q of [.75,.6,.45]){const u=c.toDataURL("image/jpeg",q);if(u.length<900000)return u}
@@ -296,34 +382,124 @@ $("ck").onsubmit=async e=>{
   busy=false;$("goBtn").disabled=!PICK.length;
 };
 
-render();sched();
+// ---- الطيور، الألقاب، التشيك ليست، الذبات، الصور ----
+const FACES=[[580,82],[882,78],[805,362],null,[175,295],[405,88],[622,358],[440,348],[258,72],[728,92],[995,352]]; // مكان وجه كل طير في team.jpg (1280×720)، بنفس ترتيب BIRDS
+const GHOST=[1100,250],TITLES=["ادفرنا","المطزطز"],MONTH=TODAY.slice(0,7);
+const LECS=S.filter(r=>r[4]==="l").map(r=>({k:r[0]+" "+r[1],d:r[0],t:r[2]}));
+let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[];
+const nm=i=>"طير شلوى "+(BIRDS[i]||"");
+const likes=o=>Object.keys(o.likes||{}).length;
+const byLikes=(a,b)=>likes(b)-likes(a)||b.at-a.at;
+const opts=sel=>BIRDS.map((n,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(nm(i))}</option>`).join("");
+const gate=()=>document.querySelectorAll(".priv").forEach(e=>e.hidden=mine===null);
+$("spots").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i]||GHOST;
+  return `<a class="spot${FACES[i]?"":" ghost"}" href="#p${i}" data-i="${i}" style="left:${f[0]/12.8}%;top:${f[1]/7.2}%"><span class="ring"></span><span class="nm">${FACES[i]?"":"👻 "}${esc(n)}</span></a>`}).join("");
+const hi=i=>document.querySelectorAll("[data-i]").forEach(e=>e.classList.toggle("on",e.dataset.i===i));
+for(const id of ["spots","people"]){const el=$(id),f=e=>{const t=e.target.closest("[data-i]");hi(t?t.dataset.i:"")};
+  el.addEventListener("mouseover",f);el.addEventListener("focusin",f);el.addEventListener("mouseleave",()=>hi(""))}
+{const t=$("team");t.scrollLeft=-(t.scrollWidth-t.clientWidth)/2} // ابدأ من نص الصورة بالجوال
+$("namesBtn").onclick=()=>{const h=$("team").classList.toggle("hide");$("namesBtn").setAttribute("aria-pressed",h);$("namesBtn").textContent=h?"أظهر الأسماء":"أخفِ الأسماء"};
+function winners(){ // لقب الشهر لأكثر واحد جاه أصوات هالشهر
+  return TITLES.map((t,k)=>{const c={};for(const v of votes){const p=v.month===MONTH&&v.picks?v.picks[k]:null;if(Number.isInteger(p)&&BIRDS[p])c[p]=(c[p]||0)+1}
+    const b=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return b?{i:+b[0],n:b[1]}:null})}
+function renderFlock(){
+  const a=document.activeElement;if(a&&["bio","v0","v1"].includes(a.id))return; // لا تمسح اللي يكتبه
+  const W=winners(),inn=mine!==null,myv=votes.find(v=>v.month===MONTH&&v.by===mine);
+  $("titles").innerHTML=TITLES.map((t,k)=>{const w=W[k],sel=myv&&myv.picks?myv.picks[k]:null;
+    return `<div class="tl"><b>${esc(t)} هالشهر:</b> ${w?`${esc(nm(w.i))} <span class="stat">(${w.n} صوت)</span>`:`<span class="stat">ما أحد صوّت</span>`}${inn?`<label class="sr" for="v${k}">صوتك لـ${esc(t)}</label><select id="v${k}"><option value="">صوتك؟</option>${opts(sel)}</select>`:""}</div>`}).join("")
+    +(inn?`<button type="button" class="go btn" id="voteBtn">صوّت</button>`:`<p class="stat">التصويت للطيور بس.</p>`);
+  $("people").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i],s=.75,P=Object.values(prog[i]||{});
+    const face=f?` style="background-position:${44-f[0]*s}px ${44-f[1]*s}px;background-size:${1280*s}px auto"`:"";
+    const bio=(profiles[i]&&profiles[i].bio)||"";
+    return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f?"":"👻"}</div>
+      <h3>${esc(n)}</h3>${f?"":`<span class="badge">الرجل الخفي</span>`}${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
+      <div class="stat">قال ${jokes.filter(j=>j.who===i).length} ذبة</div>
+      ${inn?`<div class="stat">حضّر ${rows.filter(r=>r.idx===i).length} مرة · ذاكر ${P.filter(v=>v>=1).length} وراجع ${P.filter(v=>v>=2).length} من ${LECS.length} محاضرة</div>`:""}
+      <p>${bio?esc(bio):`<span class="stat">ما كتب نبذة لين الحين.</span>`}</p>
+      ${i===mine?`<label for="bio">نبذتك</label><input type="text" id="bio" maxlength="160" value="${esc(bio)}"><button type="button" class="go btn" id="bioBtn">احفظ</button>`:""}</article>`}).join("");
+}
+function renderCheck(){
+  const N=LECS.length,st=p=>{let a=0,b=0;for(const l of LECS){const v=(p||{})[l.k]||0;if(v>=1)a++;if(v>=2)b++}return{a,b}};
+  const L=BIRDS.map((n,i)=>({i,...st(prog[i])})).sort((x,y)=>(y.a+y.b)-(x.a+x.b));
+  $("prog").innerHTML=L.map((x,k)=>`<div class="row${k===0&&x.a?" top1":""}"><div class="rk">${k+1}</div><div><b>${esc(nm(x.i))}</b><div class="tt">ذاكر ${x.a} · راجع ${x.b} من ${N}</div><div class="bar"><i style="width:${x.a/N*100}%"></i></div></div><div class="pts">${x.a+x.b}</div></div>`).join("");
+  const me=prog[mine]||{};
+  $("lecs").innerHTML=LECS.map(l=>{const v=me[l.k]||0;let a=0,b=0;for(const p of Object.values(prog)){const w=p[l.k]||0;if(w>=1)a++;if(w>=2)b++}
+    return `<div class="lec"><div><div dir="ltr" style="text-align:right">${esc(l.t)}</div><div class="stat">${esc(fmt(l.d))} · ذاكرها ${a} · راجعها ${b}</div></div><div><label><input type="checkbox" data-k="${esc(l.k)}" data-v="1"${v>=1?" checked":""}> ذاكرتها</label><label><input type="checkbox" data-k="${esc(l.k)}" data-v="2"${v>=2?" checked":""}> راجعتها</label></div></div>`}).join("");
+}
+$("lecs").onchange=async e=>{const c=e.target,k=c.dataset.k;if(!k||mine===null||!FB)return;
+  const done={...(prog[mine]||{})};done[k]=c.checked?+c.dataset.v:+c.dataset.v-1;if(!done[k])delete done[k]; // راجعتها = 2 وتشمل ذاكرتها
+  prog[mine]=done;renderCheck();$("ckMsg").textContent="";
+  try{await FB.setDoc(FB.doc(fsdb,"progress",String(mine)),{done,at:Date.now()})}catch(err){$("ckMsg").textContent="ما انحفظ، جرّب مرة ثانية."}};
+const act=(c,o,ic)=>{const me=mine!==null,on=!!(me&&o.likes&&o.likes[mine]);
+  return `<div class="acts"><button type="button" class="like" data-like="${c}/${esc(o.id)}" aria-pressed="${on}"${me?"":" disabled"}>${ic} ${likes(o)}</button>${admin||(me&&o.by===mine)?`<button type="button" class="x" data-rm="${c}/${esc(o.id)}">امسح</button>`:""}</div>`};
+function renderJokes(){
+  const inn=mine!==null;$("jform").hidden=!inn;$("jlogin").hidden=inn;
+  $("jlist").innerHTML=jokes.filter(j=>j.month===MONTH).sort(byLikes).map((j,k)=>`<div class="pane joke${k===0&&likes(j)?" best":""}">${k===0&&likes(j)?`<span class="badge gold">ذبة الشهر</span><br>`:""}<q>${esc(j.text)}</q><div class="stat">— ${esc(nm(j.who))}${j.by!==j.who?` · نزّلها ${esc(nm(j.by))}`:""}</div>${act("jokes",j,"😂")}</div>`).join("")||`<p class="stat">ما فيه ذبات هالشهر. يلا يا طيور!</p>`;
+  const past={};for(const j of jokes)if(j.month<MONTH&&(!past[j.month]||byLikes(j,past[j.month])<0))past[j.month]=j;
+  const pm=Object.keys(past).sort().reverse();
+  $("jpast").innerHTML=pm.map(m=>`<div class="pane"><b>${esc(m)}</b> · <q>${esc(past[m].text)}</q> <span class="stat">— ${esc(nm(past[m].who))} · 😂 ${likes(past[m])}</span></div>`).join("")||`<p class="stat">لسّا ما خلص شهر.</p>`;
+}
+function renderPics(){
+  const inn=mine!==null;$("pform").hidden=!inn;$("plogin").hidden=inn;
+  $("plist").innerHTML=pics.filter(p=>okPic(p.img)).sort(byLikes).map((p,k)=>`<figure class="ph">${k<3&&likes(p)?`<span class="badge gold">صورة السنة #${k+1}</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.cap||"صورة من طيور شلوى")}" data-z loading="lazy"><figcaption>${esc(p.cap||"")} <span class="stat">رفعها ${esc(nm(p.by))}</span>${act("photos",p,"❤️")}</figcaption></figure>`).join("")||`<p class="stat">ما فيه صور لين الحين.</p>`;
+}
+const renderAll=()=>{renderFlock();renderCheck();renderJokes();renderPics()};
+for(const id of ["jlist","plist"])$(id).onclick=async e=>{
+  const z=e.target.closest("[data-z]");if(z){$("dlgImg").src=z.src;$("dlg").showModal();return}
+  const b=e.target.closest("[data-like],[data-rm]");if(!b||!FB||mine===null)return;
+  const [c,did]=(b.dataset.like||b.dataset.rm).split("/"),ref=FB.doc(fsdb,c,did),out=$(c==="jokes"?"jmsg":"pmsg");
+  try{if(b.dataset.rm){if(b.dataset.sure){await FB.deleteDoc(ref)}else{b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
+    else{const o=(c==="jokes"?jokes:pics).find(x=>x.id===did),on=o&&o.likes&&o.likes[mine];await FB.updateDoc(ref,{["likes."+mine]:on?FB.deleteField():true})}}
+  catch(err){out.textContent="ما زبطت، جرّب مرة ثانية."}};
+$("jform").onsubmit=async e=>{e.preventDefault();const t=$("jtext").value.trim();if(!t||!FB||mine===null)return;
+  $("jmsg").textContent="جاري النشر…";
+  try{await FB.addDoc(FB.collection(fsdb,"jokes"),{text:t.slice(0,280),who:+$("jwho").value,by:mine,month:MONTH,at:Date.now(),likes:{}});$("jtext").value="";$("jmsg").textContent="انحفظت الذبة 😂"}
+  catch(err){$("jmsg").textContent="ما انحفظت، جرّب مرة ثانية."}};
+$("pform").onsubmit=async e=>{e.preventDefault();const f=$("pfile").files[0];if(!FB||mine===null)return;if(!f){$("pmsg").textContent="اختر صورة أول.";return}
+  $("pmsg").textContent="جاري رفع الصورة…";
+  try{const img=await shrink(f,1280);await FB.addDoc(FB.collection(fsdb,"photos"),{img,cap:$("pcap").value.trim().slice(0,120),by:mine,at:Date.now(),likes:{}});$("pfile").value="";$("pcap").value="";$("pmsg").textContent="انرفعت ❤️"}
+  catch(err){$("pmsg").textContent="ما انرفعت، جرّب صورة ثانية."}};
+$("titles").onclick=async e=>{if(e.target.id!=="voteBtn"||!FB||mine===null)return;
+  const picks={};TITLES.forEach((t,k)=>{const v=$("v"+k).value;if(v!=="")picks[k]=+v});
+  try{await FB.setDoc(FB.doc(fsdb,"votes",MONTH+"_"+mine),{month:MONTH,picks,by:mine})}catch(err){e.target.textContent="ما زبط، جرّب مرة ثانية"}};
+$("people").onclick=async e=>{if(e.target.id!=="bioBtn"||!FB||mine===null)return;
+  try{await FB.setDoc(FB.doc(fsdb,"profiles",String(mine)),{bio:$("bio").value.trim().slice(0,160),at:Date.now()});e.target.textContent="تم ✓"}catch(err){e.target.textContent="ما زبط"}};
+
+render();sched();renderAll();
 (async()=>{
   const C=window.SHALWA||{};
   if(!C.firebase||!C.firebase.apiKey){$("msg").textContent="الموقع ما انربط بـ Firebase لين الحين.";$("login").hidden=true;return}
   const V="https://www.gstatic.com/firebasejs/10.14.1/";
   const [{initializeApp},A,F]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
   const app=initializeApp(C.firebase),auth=A.getAuth(app),fs=F.getFirestore(app),col=F.collection(fs,"checkins");
+  FB=F;fsdb=fs;
+  const feed=(c,set)=>F.onSnapshot(F.collection(fs,c),s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));renderAll()},()=>{});
+  feed("profiles",a=>{profiles={};for(const p of a)profiles[p.id]=p}); // الصفحة التعريفية والذبات والصور مفتوحة للكل
+  feed("votes",a=>votes=a);
+  feed("jokes",a=>jokes=a.filter(j=>typeof j.text==="string"&&Number.isInteger(j.who)));
+  feed("photos",a=>pics=a);
   db={set:(id,o)=>F.setDoc(F.doc(fs,"checkins",id),o),del:id=>F.deleteDoc(F.doc(fs,"checkins",id))};
   const ADM=(C.admins||[]).map(x=>x.toLowerCase());
   const MEM=Object.fromEntries(Object.entries(C.members||{}).map(([k,v])=>[k.toLowerCase(),v]));
   $("login").onclick=async()=>{const p=new A.GoogleAuthProvider();
     try{await A.signInWithPopup(auth,p)}catch(e){if(/popup|not-supported/.test(e.code||""))A.signInWithRedirect(auth,p);else $("msg").textContent="ما قدرنا ندخلك، جرّب مرة ثانية."}};
   $("logout").onclick=()=>A.signOut(auth);
-  let unsub=null;
+  let subs=[];
   A.onAuthStateChanged(auth,u=>{
     const em=u?(u.email||"").toLowerCase():"";
     me=u?u.uid:null;admin=!!u&&ADM.includes(em);
     mine=u&&Number.isInteger(MEM[em])?MEM[em]:null;
     $("adm").hidden=!admin;$("login").hidden=!!u;$("acct").hidden=!u;$("acctName").textContent=u?(mine!==null?"طير شلوى "+BIRDS[mine]:(u.email||"")):"";
-    if(unsub){unsub();unsub=null}
-    if(!u){rows=[];render();sched();$("msg").textContent="سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
-    if(mine===null){rows=[];render();sched();$("msg").textContent="مانت بطير شلوى، صرّف نفسك.";return}
+    subs.forEach(f=>f());subs=[];gate();
+    if(mine===null){rows=[];prog={};render();sched();renderAll();$("msg").textContent=u?"مانت بطير شلوى، صرّف نفسك.":"سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
+    $("jwho").innerHTML=opts(mine);renderAll();
+    subs.push(F.onSnapshot(F.collection(fs,"progress"),s=>{prog={};for(const d of s.docs)prog[d.id]=d.data().done||{};renderCheck();renderFlock()},()=>{}));
     $("msg").textContent="";
     const timer=setTimeout(()=>{$("rollNote").textContent+=" (التحميل متأخر…)"},10000);
-    unsub=F.onSnapshot(col,snap=>{clearTimeout(timer);
+    subs.push(F.onSnapshot(col,snap=>{clearTimeout(timer);
       rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>typeof r.date==="string"&&Number.isInteger(r.idx));
-      render();sched();
-    },()=>{clearTimeout(timer);$("rollNote").textContent="ما قدرنا نحمّل التحضير. تأكد إن حسابك مسموح له."});
+      render();sched();renderFlock();
+    },()=>{clearTimeout(timer);$("rollNote").textContent="ما قدرنا نحمّل التحضير. تأكد إن حسابك مسموح له."}));
   });
 })().catch(()=>{$("msg").textContent="ما قدرنا نشغّل Firebase."});
 }
