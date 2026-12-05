@@ -1,10 +1,10 @@
 rules_version = '2';
 // Paste into Firebase console > Firestore Database > Rules, then Publish.
-// Replace ADMIN_EMAIL@gmail.com with Abdullah Al-Nasser's Google email (same as in index.html).
+// Replace abdullahalnsr55@gmail.com with Abdullah Al-Nasser's Google email (same as in index.html).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.email in ['ADMIN_EMAIL@gmail.com']; }
+    function isAdmin() { return signedIn() && request.auth.token.email in ['abdullahalnsr55@gmail.com']; }
     function valid(d) {
       return d.keys().hasOnly(['date', 'idx', 'at', 'by', 'photo'])
         && d.date is string && d.idx is int && d.idx >= 0 && d.idx < 11
