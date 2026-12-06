@@ -90,6 +90,14 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .medal b{display:block;font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--gold);line-height:1.3}.medal span{font-size:18px}
 .chalkboard.worst{background:#2a1a1a radial-gradient(120% 90% at 30% 20%,#4a2626,#1e1212);border-color:#5a3a22}
 .worst .chalk.best q{color:#ff9f8f}.worst .chalk .star{color:#ff9f8f;border-color:#ff9f8f}
+/* قص الصورة الشخصية */
+.cropdlg{border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink);max-width:min(360px,94vw);text-align:center}
+.cropdlg::backdrop{background:rgba(20,5,10,.75)}
+.cropdlg h3{margin:0 0 4px}.cropdlg p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+#cropCv{width:min(300px,80vw);height:auto;aspect-ratio:1;border-radius:12px;touch-action:none;cursor:grab;display:block;margin:0 auto;background:#000}
+#cropCv:active{cursor:grabbing}
+.cropdlg input[type=range]{width:100%;accent-color:var(--wine);margin:10px 0}
+.cropdlg .acts{justify-content:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:4px 14px;font-weight:600}
 .chips button.on{background:var(--gold);color:#2b0713;border-color:var(--gold)}
@@ -355,6 +363,14 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 <footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef">تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></footer>
 
 <dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
+<dialog id="cropDlg" class="cropdlg" aria-labelledby="cropT">
+  <h3 id="cropT">حدد صورتك</h3>
+  <p>اسحب الصورة وكبّرها لين يصير وجهك داخل الدائرة.</p>
+  <canvas id="cropCv" width="600" height="600" aria-label="معاينة الصورة، اسحبها لتحريكها"></canvas>
+  <label for="cropZoom">تكبير</label>
+  <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">
+  <div class="acts"><button type="button" class="go btn" id="cropOk">احفظ الصورة</button><button type="button" class="x" id="cropNo">إلغاء</button></div>
+</dialog>
 
 <script>
 // إعدادات Firebase: الصقها من Project settings > Your apps > Web app
@@ -617,12 +633,27 @@ $("titles").onclick=async e=>{if(e.target.id!=="voteBtn"||!FB||mine===null)retur
   try{await FB.setDoc(FB.doc(fsdb,"votes",MONTH+"_"+mine),{month:MONTH,picks,by:mine})}catch(err){e.target.textContent="ما زبط، جرّب مرة ثانية"}};
 $("people").onclick=async e=>{if(e.target.id!=="bioBtn"||!FB||mine===null)return;
   try{await FB.setDoc(FB.doc(fsdb,"profiles",String(mine)),{bio:$("bio").value.trim().slice(0,160),at:Date.now()},{merge:true});e.target.textContent="تم ✓"}catch(err){e.target.textContent="ما زبط"}};
-async function avatar(file){ // قص مربع من النص 320×320
-  const b=await createImageBitmap(file),m=Math.min(b.width,b.height),c=document.createElement("canvas");c.width=c.height=320;
-  c.getContext("2d").drawImage(b,(b.width-m)/2,(b.height-m)/2,m,m,0,0,320,320);return c.toDataURL("image/jpeg",.82)}
+// أداة القص: الصورة تتحرك وتكبر تحت دائرة ثابتة، والمحفوظ مربع 320×320 بنفس اللقطة
+const crop={img:null,z:1,x:0,y:0,lab:null};
+function cropDraw(g,S,guide){const b=crop.img,k=S/Math.min(b.width,b.height)*crop.z,f=S/$("cropCv").width;
+  g.fillStyle="#000";g.fillRect(0,0,S,S);g.drawImage(b,S/2-b.width*k/2+crop.x*f,S/2-b.height*k/2+crop.y*f,b.width*k,b.height*k);
+  if(guide){g.fillStyle="rgba(0,0,0,.5)";g.beginPath();g.rect(0,0,S,S);g.arc(S/2,S/2,S/2-6,0,Math.PI*2);g.fill("evenodd");
+    g.strokeStyle="#f2b632";g.lineWidth=4;g.beginPath();g.arc(S/2,S/2,S/2-6,0,Math.PI*2);g.stroke()}}
+function cropFit(){const c=$("cropCv"),S=c.width,b=crop.img,k=S/Math.min(b.width,b.height)*crop.z,mx=(b.width*k-S)/2,my=(b.height*k-S)/2;
+  crop.x=Math.max(-mx,Math.min(mx,crop.x));crop.y=Math.max(-my,Math.min(my,crop.y));cropDraw(c.getContext("2d"),S,true)}
+{const c=$("cropCv");let p=null;
+  c.addEventListener("pointerdown",e=>{p={x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId)});
+  c.addEventListener("pointermove",e=>{if(!p||!crop.img)return;const r=c.width/c.getBoundingClientRect().width;crop.x+=(e.clientX-p.x)*r;crop.y+=(e.clientY-p.y)*r;p={x:e.clientX,y:e.clientY};cropFit()});
+  c.addEventListener("pointerup",()=>p=null);c.addEventListener("pointercancel",()=>p=null);
+  c.addEventListener("wheel",e=>{e.preventDefault();const z=$("cropZoom");z.value=Math.max(1,Math.min(4,+z.value-e.deltaY*.002));crop.z=+z.value;cropFit()},{passive:false});
+  $("cropZoom").oninput=e=>{crop.z=+e.target.value;cropFit()};
+  $("cropNo").onclick=()=>{$("cropDlg").close();const a=$("avIn");if(a)a.value=""};
+  $("cropOk").onclick=async()=>{if(!crop.img||!FB||mine===null)return;const o=document.createElement("canvas");o.width=o.height=320;cropDraw(o.getContext("2d"),320,false);
+    $("cropDlg").close();const lab=crop.lab;if(lab)lab.firstChild.textContent="جاري رفع صورتك…";
+    try{await FB.setDoc(FB.doc(fsdb,"profiles",String(mine)),{photo:o.toDataURL("image/jpeg",.85),at:Date.now()},{merge:true})}catch(err){if(lab)lab.firstChild.textContent="ما انرفعت، جرّب صورة ثانية"}};}
 $("people").onchange=async e=>{if(e.target.id!=="avIn"||!FB||mine===null)return;const f=e.target.files[0];if(!f)return;
-  const lab=e.target.parentElement;lab.firstChild.textContent="جاري رفع صورتك…";
-  try{await FB.setDoc(FB.doc(fsdb,"profiles",String(mine)),{photo:await avatar(f),at:Date.now()},{merge:true})}catch(err){lab.firstChild.textContent="ما انرفعت، جرّب صورة ثانية"}};
+  try{crop.img=await createImageBitmap(f)}catch(err){e.target.parentElement.firstChild.textContent="ما قدرنا نفتح الصورة، جرّب ثانية";return}
+  crop.z=1;crop.x=crop.y=0;crop.lab=e.target.parentElement;$("cropZoom").value=1;$("cropDlg").showModal();cropFit()};
 
 render();sched();renderAll();
 (async()=>{
