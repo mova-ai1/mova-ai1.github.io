@@ -1,23 +1,22 @@
 rules_version = '2';
 // Paste into Firebase console > Firestore Database > Rules, then Publish.
-// birds() must match SHALWA.members in index.html. Anyone not listed gets no access.
+// Members live in the members collection (doc id = lowercase email, {idx, admin}). Anyone not listed gets no access.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function birds() {
-      return {
-        'abdullahalnsr55@gmail.com': 0, 'ghaleb11121@gmail.com': 1, 'mohammedx669@gmail.com': 2,
-        'ahmednkh222@gmail.com': 3, 'hammodaltaha@gmail.com': 4, 'ali564524@gmail.com': 5,
-        'hassanmadan47@gmail.com': 7, 'alimmmsssg@gmail.com': 8, 'alsamimohammed228@gmail.com': 8,
-        'f5rdark@gmail.com': 10, 'hamoody14321@gmail.com': 9,
-        'mr2909196@gmail.com': 6
-      };
-    }
     function email() { return request.auth.token.email.lower(); }
+    function mdoc() { return /databases/$(database)/documents/members/$(email()); }
     function member() {
-      return request.auth != null && request.auth.token.email_verified == true && email() in birds();
+      return request.auth != null && request.auth.token.email_verified == true && exists(mdoc());
     }
-    function isAdmin() { return member() && email() in ['abdullahalnsr55@gmail.com']; }
-    function mine() { return birds()[email()]; }
+    function mine() { return get(mdoc()).data.idx; }
+    function isAdmin() { return member() && get(mdoc()).data.get('admin', false) == true; }
+    match /members/{e} {
+      allow read: if request.auth != null && (e == email() || isAdmin());
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['idx', 'admin'])
+        && request.resource.data.idx is int && request.resource.data.idx >= 0 && request.resource.data.idx < 11
+        && request.resource.data.admin is bool;
+      allow delete: if isAdmin() && e != email();
+    }
     // one doc per bird per day: id = "YYYY-MM-DD_idx"; a bird can only write his own (idx comes from his email)
     function valid(id, d) {
       return d.keys().hasOnly(['date', 'idx', 'at', 'by', 'photo'])
@@ -54,7 +53,7 @@ service cloud.firestore {
       allow write: if member() && request.resource.data.keys().hasOnly(['month', 'picks', 'by'])
         && request.resource.data.month is string && request.resource.data.month.matches('^[0-9]{4}-[0-9]{2}$')
         && request.resource.data.by == mine() && id == request.resource.data.month + '_' + string(mine())
-        && request.resource.data.picks is map && request.resource.data.picks.keys().hasOnly(['0', '1']);
+        && request.resource.data.picks is map && request.resource.data.picks.keys().hasOnly(['0', '1', '2', '3']);
     }
     // a like only adds/removes the liker's own key in the likes map
     function likeOnly() {
@@ -89,9 +88,14 @@ service cloud.firestore {
         && request.resource.data.place is string && request.resource.data.place.size() > 0 && request.resource.data.place.size() <= 200
         && request.resource.data.by == mine() && request.resource.data.at is int
         && request.resource.data.rsvp is map && request.resource.data.rsvp.keys().hasOnly([string(mine())]);
-      allow update: if member() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rsvp'])
-        && request.resource.data.rsvp.diff(resource.data.rsvp).affectedKeys().hasOnly([string(mine())])
-        && request.resource.data.rsvp.get(string(mine()), 'y') in ['y', 'n'];
+      allow update: if member() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rsvp'])
+          && request.resource.data.rsvp.diff(resource.data.rsvp).affectedKeys().hasOnly([string(mine())])
+          && request.resource.data.rsvp.get(string(mine()), 'y') in ['y', 'n'])
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bring'])
+          && request.resource.data.bring.diff(resource.data.get('bring', {})).affectedKeys().hasOnly([string(mine())])
+          && (!request.resource.data.bring.keys().hasAny([string(mine())])
+              || (request.resource.data.bring[string(mine())] is string && request.resource.data.bring[string(mine())].size() <= 40))));
       allow delete: if isAdmin() || (member() && resource.data.by == mine());
     }
     match /poems/{id} {
@@ -103,9 +107,19 @@ service cloud.firestore {
       allow update: if likeOnly();
       allow delete: if isAdmin() || (member() && resource.data.by == mine());
     }
+    // comments on jokes, poems and photos: public read, members write, own/admin delete
+    match /comments/{id} {
+      allow read: if true;
+      allow create: if member() && request.resource.data.keys().hasOnly(['on', 'text', 'by', 'at'])
+        && request.resource.data.on is string && request.resource.data.on.matches('^(jokes|poems|photos)/[A-Za-z0-9]{1,40}$')
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 200
+        && request.resource.data.by == mine() && request.resource.data.at is int;
+      allow delete: if isAdmin() || (member() && resource.data.by == mine());
+    }
     match /photos/{id} {
       allow read: if true;
-      allow create: if member() && request.resource.data.keys().hasOnly(['img', 'cap', 'by', 'at', 'likes'])
+      allow create: if member() && request.resource.data.keys().hasOnly(['img', 'cap', 'by', 'at', 'likes', 'out'])
+        && (!request.resource.data.keys().hasAny(['out']) || (request.resource.data.out is string && request.resource.data.out.size() <= 40))
         && request.resource.data.img is string && request.resource.data.img.size() < 1000000
         && request.resource.data.cap is string && request.resource.data.cap.size() <= 120
         && request.resource.data.by == mine() && request.resource.data.at is int && request.resource.data.likes == {};

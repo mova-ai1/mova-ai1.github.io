@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>طيور شلوى</title>
+<meta name="description" content="أفضل قروب فيك يا جامعة الإمام عبدالرحمن بن فيصل">
+<meta property="og:type" content="website"><meta property="og:site_name" content="طيور شلوى">
+<meta property="og:title" content="طيور شلوى"><meta property="og:description" content="أفضل قروب فيك يا جامعة الإمام عبدالرحمن بن فيصل">
+<meta property="og:url" content="https://mova-ai1.github.io/tuyoor-shalwa/"><meta property="og:image" content="https://mova-ai1.github.io/tuyoor-shalwa/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="طيور شلوى مع بعض">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mova-ai1.github.io/tuyoor-shalwa/og.jpg">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4a0f22">
+<link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="طيور شلوى">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
@@ -98,8 +107,27 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 #cropCv:active{cursor:grabbing}
 .cropdlg input[type=range]{width:100%;accent-color:var(--wine);margin:10px 0}
 .cropdlg .acts{justify-content:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:4px 14px;font-weight:600}
+/* صفحات */
+.off{display:none!important}
+.nav a[aria-current=page]{background:rgba(255,255,255,.18);box-shadow:inset 0 -3px 0 var(--gold)}
+.nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-inline-start:4px;border-radius:999px;background:var(--gold);color:#2b0713;font-size:12px;font-weight:800}
+/* إحصائيات وتعليقات */
+details.keep{margin-top:8px}details.keep summary{cursor:pointer;font-weight:700;color:var(--wine);min-height:32px}
+.st ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
+.cm summary{color:inherit;opacity:.85;font-size:15px}.cmi{font-size:15px;margin:4px 0}
+.cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;min-width:0;font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.chalkboard .cmf input,.inside .cmf input{background:rgba(255,255,255,.1);color:inherit;border-color:rgba(255,255,255,.25)}
+.ph .cm{color:#2a1a10}
+/* عدّاد الامتحان */
+.countdown{border-inline-start:6px solid var(--gold)}.countdown .big{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--wine);line-height:1.3}
+/* الطلعات: جايب وش وصورها */
+.brf{display:flex;gap:6px;margin:6px 0}.brf input{flex:1;min-width:0;font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.ophs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ophs img{width:72px;height:72px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.wa{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:12px;background:#1f8f4e;color:#fff;font-weight:700;text-decoration:none;margin-top:6px}
+/* الإدارة */
+.mem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px dashed var(--line)}.mem code{direction:ltr;unicode-bidi:isolate}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
+.chips button{width:100%;text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:4px 14px;font-weight:600}
 .chips button.on{background:var(--gold);color:#2b0713;border-color:var(--gold)}
 .upl{display:inline-flex;align-items:center;min-height:40px;margin:8px 0 0;padding:4px 16px;border-radius:12px;background:var(--gold);color:#2b0713;font-weight:700;cursor:pointer}.upl:focus-within{outline:3px solid var(--wine);outline-offset:2px}
 section.band{content-visibility:auto;contain-intrinsic-size:auto 900px}
@@ -171,7 +199,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 </style>
 </head>
 <body>
-<header class="band hero">
+<header class="band hero" data-page="birds roll-s">
   <div class="wrap">
     <div>
       <h1 class="sr">طيور شلوى</h1>
@@ -188,7 +216,8 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
         <button type="button" class="go" id="login" style="background:#fff;color:#2b0713">دخول بحساب قوقل</button>
         <div class="msg" id="acct" hidden>داخل باسم <b id="acctName"></b> · <button type="button" class="x" id="logout" style="color:#ffe3a3">خروج</button></div>
         <div class="msg" id="msg" role="status"></div>
-        <div class="msg" id="adm" hidden>أنت المشرف عبدالله الناصر: تقدر تمسح أي تحضير من «مين حضّرنا».</div>
+        <button type="button" class="x priv" id="notifBtn" hidden style="color:#ffe3a3">🔔 فعّل التنبيهات</button>
+        <div class="msg" id="adm" hidden>أنت المشرف: تقدر تمسح أي تحضير من «مين حضّرنا»، وتدير الأعضاء من صفحة «الإدارة».</div>
       </form>
     </div>
     <div class="fig">
@@ -233,9 +262,9 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
     </div>
   </div>
 </header>
-<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">طيور شلوى</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#poetry">بيت الشعر</a><a href="#pics">صور السنة</a><a href="#outs-s" class="priv" hidden>الطلعات</a><a href="#sched-s" class="priv" hidden>الجدول</a><a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="margin-inline-start:auto">انستقرام @6uyoor_shalwa</a></nav>
+<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">طيور شلوى</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#poetry">بيت الشعر</a><a href="#pics">صور السنة</a><a href="#outs-s" class="priv" hidden>الطلعات</a><a href="#sched-s" class="priv" hidden>الجدول</a><a href="#admin-s" class="admonly" hidden>الإدارة</a><a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="margin-inline-start:auto">انستقرام @6uyoor_shalwa</a></nav>
 
-<section class="band" id="birds"><div class="wrap">
+<section class="band" id="birds" data-page="birds"><div class="wrap">
   <h2>تعرّف على طيور شلوى</h2>
   <p class="note">مرّر على أي وجه (أو اضغط عليه بالجوال) ويطلع لك اسمه، أو اختر اسم من تحت الصورة.</p>
   <div class="team" id="team"><figure><img src="team.jpg" alt="طيور شلوى مع بعض" width="1280" height="720" decoding="async"><div id="spots"></div></figure></div>
@@ -247,7 +276,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="people" id="people"></div>
 </div></section>
 
-<section class="band priv" id="roll-s" hidden><div class="wrap">
+<section class="band priv" id="roll-s" data-page="roll-s" hidden><div class="wrap">
   <h2 id="rollTitle">سرب اليوم</h2>
   <p class="note" id="rollNote"></p>
   <div class="grid" id="roll"></div>
@@ -256,21 +285,22 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="cal" id="cal"></div>
 </div></section>
 
-<section class="band priv" hidden style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
+<section class="band priv" data-page="roll-s" hidden style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
   <h2>أفضل طير في طيور شلوى</h2>
   <p class="note">10 نقاط لكل يوم تحضّر فيه الشباب، و+5 إذا فيه صورة إثبات. اللي ما حضّرنا ولا مرة: متأخر — وجب التحضير.</p>
   <div class="board" id="board"></div>
 </div></section>
 
-<section class="band priv" id="check" hidden><div class="wrap">
+<section class="band priv" id="check" data-page="check" hidden><div class="wrap">
   <h2>تشيك ليست الموديول</h2>
+  <div class="pane countdown" id="cd"></div>
   <p class="note">علّم على كل محاضرة: ذاكرتها ولا راجعتها. الكل يشوف وين وصل الثاني.</p>
   <div class="board" id="prog"></div>
   <div class="pane" id="lecs" style="margin-top:16px"></div>
   <div class="msg" id="ckMsg" role="status" style="color:var(--coral)"></div>
 </div></section>
 
-<section class="band priv" id="outs-s" hidden><div class="wrap">
+<section class="band priv" id="outs-s" data-page="outs-s" hidden><div class="wrap">
   <h2>طلعات طيور شلوى</h2>
   <p class="note">نزّل الطلعة بتاريخها ووقتها ومكانها، وكل طير يقول جاي ولا مو جاي.</p>
   <form class="pane" id="oform">
@@ -283,14 +313,14 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="outs" id="olist"></div>
 </div></section>
 
-<section class="band priv" id="sched-s" hidden style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
+<section class="band priv" id="sched-s" data-page="sched-s" hidden style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
   <h2>الجدول الجاي — Renal Module</h2>
   <p class="note">من جدول الطلاب (Male) للفصل الأول 2026–2027. الأسبوع 19 مكتوب بالجدول 2026 والصحيح يناير 2027. إجازة منتصف السنة من 8 إلى 16 يناير.</p>
   <div class="weeks" id="weeks"></div>
   <div id="sched"></div>
 </div></section>
 
-<section class="band" id="jokes"><div class="wrap">
+<section class="band" id="jokes" data-page="jokes"><div class="wrap">
   <h2>سبورة ذبات الشهر</h2>
   <p class="note">نزّل الذبة باسم اللي قالها، وطيور شلوى تضحك عليها 😂. أكثر ذبة ضحّكت الشباب تاخذ الشهر.</p>
   <form class="pane" id="jform" hidden>
@@ -306,7 +336,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="chalkboard worst"><div id="jworst"></div><div class="past"><b>أخيس ذبات الشهور اللي فاتت</b><div id="jworstpast">لسّا ما خلص شهر.</div></div></div>
 </div></section>
 
-<section class="band" id="poetry"><div class="wrap">
+<section class="band" id="poetry" data-page="poetry"><div class="wrap">
   <h2>بيت الشعر</h2>
   <p class="note">تفضّلوا بالمجلس. نزّل بيت أو قصيدة، كل بيت بسطر، وافصل الصدر عن العجز بنجمة *</p>
   <div class="tent">
@@ -347,7 +377,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <p class="stat" id="pologin">نشر الأبيات والتصفيق لها لطيور شلوى بس.</p>
 </div></section>
 
-<section class="band" id="pics" style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
+<section class="band" id="pics" data-page="pics" style="background:light-dark(#f3e6e1,#220a12)"><div class="wrap">
   <h2>أفضل صور السنة</h2>
   <p class="note">ارفعوا صوركم، وأكثر ثلاث صور عليها قلوب هي صور السنة.</p>
   <form class="pane" id="pform" hidden>
@@ -360,7 +390,20 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="corkboard"><div class="photos" id="plist"></div></div>
 </div></section>
 
-<footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef">تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></footer>
+<section class="band admonly" id="admin-s" data-page="admin-s" hidden><div class="wrap">
+  <h2>الإدارة</h2>
+  <p class="note">هنا تضيف أو تشيل إيميلات طيور شلوى. الإيميلات محفوظة في Firebase بس، وما تطلع لأحد غير المشرف.</p>
+  <form class="pane" id="mform">
+    <label for="memail">الإيميل</label><input id="memail" type="text" inputmode="email" dir="ltr" required placeholder="name@gmail.com" style="width:100%;font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px">
+    <label for="mbird">الطير</label><select id="mbird"></select>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="madmin"> مشرف</label>
+    <button class="go btn" type="submit">أضف / حدّث</button>
+  </form>
+  <div class="msg" id="mmsg" role="status" style="color:var(--mute)"></div>
+  <div class="pane" id="mlist"></div>
+</div></section>
+
+<footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef"><button type="button" class="go" id="instBtn" hidden style="width:auto;margin-bottom:12px">📲 نزّل تطبيق طيور شلوى</button><p id="iosHint" hidden style="margin:0 0 12px">بالآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية» وينزل لك كتطبيق.</p>تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></footer>
 
 <dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
 <dialog id="cropDlg" class="cropdlg" aria-labelledby="cropT">
@@ -375,11 +418,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 <script>
 // إعدادات Firebase: الصقها من Project settings > Your apps > Web app
 window.SHALWA={
-  firebase:{apiKey:"AIzaSyDvmvEt3KLQXzxkwfPxSiEciwbeVWN-j5E",authDomain:"tuyoor-shalwa.firebaseapp.com",projectId:"tuyoor-shalwa",storageBucket:"tuyoor-shalwa.firebasestorage.app",messagingSenderId:"772337067178",appId:"1:772337067178:web:9823c1d5cfcb25aa90dcd3"},
-  admins:["abdullahalnsr55@gmail.com"], // إيميل عبدالله الناصر (لازم يطابق firestore.rules)
-  // إيميل كل طير ورقمه في BIRDS. أي أحد ثاني ما يدخل. لازم يطابق birds() في firestore.rules
-  members:{"abdullahalnsr55@gmail.com":0,"ghaleb11121@gmail.com":1,"mohammedx669@gmail.com":2,"ahmednkh222@gmail.com":3,
-    "hammodaltaha@gmail.com":4,"ali564524@gmail.com":5,"hassanmadan47@gmail.com":7,"alimmmsssg@gmail.com":8,"alsamimohammed228@gmail.com":8,"f5rdark@gmail.com":10,"hamoody14321@gmail.com":9,"mr2909196@gmail.com":6}
+  firebase:{apiKey:"AIzaSyDvmvEt3KLQXzxkwfPxSiEciwbeVWN-j5E",authDomain:"tuyoor-shalwa.firebaseapp.com",projectId:"tuyoor-shalwa",storageBucket:"tuyoor-shalwa.firebasestorage.app",messagingSenderId:"772337067178",appId:"1:772337067178:web:9823c1d5cfcb25aa90dcd3"}
 };
 </script>
 <script>
@@ -511,15 +550,15 @@ $("ck").onsubmit=async e=>{
 // ---- الطيور، الألقاب، التشيك ليست، الذبات، الصور ----
 const FACES=[[580,82],[882,78],[805,362],[1140,160],[175,295],[405,88],[622,358],[440,348],[258,72],[728,92],[995,352]]; // مكان وجه كل طير في team.jpg (1280×720)، بنفس ترتيب BIRDS
 const PICS={3:"ahmad.jpg"},NICK={3:"المرموط"},PRIDE=[[6,"قوت الهيلث"]]; // لوحة الفخر: [رقم الطير، اللقب] // صورة خاصة للي ما طلع بصورة الطيور (أحمد يحب المرموط)
-const TITLES=["ادفرنا","المطزطز"],MONTH=TODAY.slice(0,7);
+const TITLES=["ادفرنا","المطزطز","أكثر واحد يتأخر","ملك الطلعات"],MONTH=TODAY.slice(0,7);
 const LECS=S.filter(r=>r[4]==="l").map(r=>({k:r[0]+" "+r[1],d:r[0],t:r[2]}));
-let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[],poems=[],outs=[];
+let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[],poems=[],outs=[],comments=[],members=[];
 const nm=i=>"طير شلوى "+(BIRDS[i]||"");
 const likes=o=>Object.keys(o.likes||{}).length,boos=o=>Object.keys(o.boos||{}).length;
 const byBoos=(a,b)=>boos(b)-boos(a)||b.at-a.at;
 const byLikes=(a,b)=>likes(b)-likes(a)||b.at-a.at;
 const opts=sel=>BIRDS.map((n,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(nm(i))}</option>`).join("");
-const gate=()=>document.querySelectorAll(".priv").forEach(e=>e.hidden=mine===null);
+const gate=()=>{document.querySelectorAll(".priv").forEach(e=>e.hidden=mine===null);document.querySelectorAll(".admonly").forEach(e=>e.hidden=!admin)};
 $("spots").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i];
   return f?`<a class="spot" href="#p${i}" data-i="${i}" style="left:${f[0]/12.8}%;top:${f[1]/7.2}%"><span class="ring"></span><span class="nm">${esc(n)}</span></a>`:""}).join("");
 $("chips").innerHTML=BIRDS.map((n,i)=>FACES[i]?`<button type="button" data-i="${i}">${esc(n)}</button>`:"").join("");
@@ -529,14 +568,23 @@ $("spots").onclick=e=>{const t=e.target.closest(".spot");if(t&&touch&&pre!==t.da
 $("chips").onclick=e=>{const t=e.target.closest("[data-i]");if(t)hi(t.dataset.i)};
 for(const id of ["spots","chips","people"]){const el=$(id),f=e=>{const t=e.target.closest("[data-i]");hi(t?t.dataset.i:"")};
   el.addEventListener("mouseover",f);el.addEventListener("focusin",f);el.addEventListener("mouseleave",()=>hi(""))}
-function winners(){ // لقب الشهر لأكثر واحد جاه أصوات هالشهر
-  return TITLES.map((t,k)=>{const c={};for(const v of votes){const p=v.month===MONTH&&v.picks?v.picks[k]:null;if(Number.isInteger(p)&&BIRDS[p])c[p]=(c[p]||0)+1}
+function winners(m=MONTH){ // لقب الشهر لأكثر واحد جاه أصوات بذاك الشهر
+  return TITLES.map((t,k)=>{const c={};for(const v of votes){const p=v.month===m&&v.picks?v.picks[k]:null;if(Number.isInteger(p)&&BIRDS[p])c[p]=(c[p]||0)+1}
     const b=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return b?{i:+b[0],n:b[1]}:null})}
 function faceCss(i,box){ // صورته الشخصية، وإلا وجهه مقصوص من صورة القروب
   const own=profiles[i]&&okPic(profiles[i].photo)?profiles[i].photo:PICS[i],f=FACES[i],s=.75*box/88;
   return own?` style="background-image:url(${esc(own)});background-size:cover;background-position:center"`:f?` style="background-position:${box/2-f[0]*s}px ${box/2-f[1]*s}px;background-size:${1280*s}px auto"`:"";}
+const openD=new Set(); // التفاصيل المفتوحة تبقى مفتوحة بعد التحديث
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("keep"))d.open?openD.add(d.dataset.key):openD.delete(d.dataset.key)},true);
+const titlesOf=i=>[...new Set(votes.map(v=>v.month))].sort().flatMap(m=>winners(m).map((w,k)=>w&&w.i===i?`${TITLES[k]} (${m})`:null)).filter(Boolean).join("، ");
+const typing=cls=>{const a=document.activeElement;return!!(a&&a.value&&a.classList&&a.classList.contains(cls))};
+function cms(c,o){const key=c+"/"+o.id,L=comments.filter(x=>x.on===key).sort((a,b)=>a.at-b.at);
+  return `<details class="keep cm" data-key="${esc(key)}"${openD.has(key)?" open":""}><summary>💬 ${L.length?L.length+" تعليق":"علّق"}</summary>${L.map(x=>`<div class="cmi"><b>${esc(BIRDS[x.by]||"")}:</b> ${esc(x.text)}${admin||x.by===mine?` <button type="button" class="x" data-cmrm="${esc(x.id)}">امسح</button>`:""}</div>`).join("")}${mine!==null?`<form class="cmf" data-on="${esc(key)}"><input class="cmIn" maxlength="200" placeholder="اكتب تعليقك…" aria-label="تعليقك"><button type="submit" class="like">إرسال</button></form>`:""}</details>`}
+document.addEventListener("submit",async e=>{const f=e.target.closest&&e.target.closest(".cmf");if(!f)return;e.preventDefault();
+  const i=f.querySelector(".cmIn"),t=i.value.trim();if(!t||!FB||mine===null)return;i.value="";
+  try{await FB.addDoc(FB.collection(fsdb,"comments"),{on:f.dataset.on,text:t.slice(0,200),by:mine,at:Date.now()})}catch(err){i.value=t}});
 function renderFlock(){
-  const a=document.activeElement;if(a&&["bio","v0","v1"].includes(a.id))return; // لا تمسح اللي يكتبه
+  const a=document.activeElement;if(a&&(["bio","v0","v1","v2","v3"].includes(a.id)||(a.value&&a.classList.contains("cmIn"))))return; // لا تمسح اللي يكتبه
   const W=winners(),inn=mine!==null,myv=votes.find(v=>v.month===MONTH&&v.by===mine);
   $("titles").innerHTML=TITLES.map((t,k)=>{const w=W[k],sel=myv&&myv.picks?myv.picks[k]:null;
     return `<div class="tl"><b>${esc(t)} هالشهر:</b> ${w?`${esc(nm(w.i))} <span class="stat">(${w.n} صوت)</span>`:`<span class="stat">ما أحد صوّت</span>`}${inn?`<label class="sr" for="v${k}">صوتك لـ${esc(t)}</label><select id="v${k}"><option value="">صوتك؟</option>${opts(sel)}</select>`:""}</div>`}).join("")
@@ -547,7 +595,13 @@ function renderFlock(){
     return `<article class="pc" id="p${i}" data-i="${i}"><div class="face"${face} aria-hidden="true">${f||own?"":"🐦"}</div>
       <h3>${esc(n)}</h3>${NICK[i]?`<span class="badge">${esc(NICK[i])}</span>`:""}${PRIDE.filter(p=>p[0]===i).map(p=>`<span class="badge gold">🏅 ${esc(p[1])}</span>`).join("")}${TITLES.filter((x,k)=>W[k]&&W[k].i===i).map(x=>`<span class="badge gold">${esc(x)}</span>`).join("")}
       <div class="stat">قال ${jokes.filter(j=>j.who===i).length} ذبة</div>
-      ${inn?`<div class="stat">حضّر ${rows.filter(r=>r.idx===i).length} مرة · ذاكر ${P.filter(v=>v>=1).length} وراجع ${P.filter(v=>v>=2).length} من ${LECS.length} محاضرة</div>`:""}
+      ${inn?`<details class="keep st" data-key="st${i}"${openD.has("st"+i)?" open":""}><summary>📊 إحصائياته</summary><ul>
+        <li>حضّر الشباب ${rows.filter(r=>r.idx===i).length} مرة</li>
+        <li>ذاكر ${P.filter(v=>v>=1).length} وراجع ${P.filter(v=>v>=2).length} من ${LECS.length} محاضرة</li>
+        <li>ذباته ضحّكت الشباب ${jokes.filter(j=>j.who===i).reduce((t,j)=>t+likes(j),0)} مرة</li>
+        <li>نزّل ${poems.filter(p=>p.by===i).length} قصيدة و${pics.filter(p=>p.by===i).length} صورة</li>
+        <li>حضر ${outs.filter(o=>o.date<TODAY&&o.rsvp&&o.rsvp[i]==="y").length} طلعة</li>
+        <li>ألقابه: ${titlesOf(i)||"ما أخذ لقب لين الحين"}</li></ul></details>`:""}
       <p>${bio?esc(bio):`<span class="stat">ما كتب نبذة لين الحين.</span>`}</p>
       ${i===mine?`<label class="upl">📷 غيّر صورتك<input type="file" accept="image/*" id="avIn" hidden></label><label for="bio">نبذتك</label><input type="text" id="bio" maxlength="160" value="${esc(bio)}"><button type="button" class="go btn" id="bioBtn">احفظ</button>`:""}</article>`}).join("");
 }
@@ -555,6 +609,10 @@ function renderCheck(){
   const N=LECS.length,st=p=>{let a=0,b=0;for(const l of LECS){const v=(p||{})[l.k]||0;if(v>=1)a++;if(v>=2)b++}return{a,b}};
   const L=BIRDS.map((n,i)=>({i,...st(prog[i])})).sort((x,y)=>(y.a+y.b)-(x.a+x.b));
   $("prog").innerHTML=L.map((x,k)=>`<div class="row${k===0&&x.a?" top1":""}"><div class="rk">${k+1}</div><div><b>${esc(nm(x.i))}</b><div class="tt">ذاكر ${x.a} · راجع ${x.b} من ${N}</div><div class="bar"><i style="width:${x.a/N*100}%"></i></div></div><div class="pts">${x.a+x.b}</div></div>`).join("");
+  const ex=S.find(r=>r[4]==="e"&&r[0]>=TODAY),pct=Math.round(L.reduce((t,x)=>t+x.a,0)/(N*BIRDS.length)*100);
+  if(ex){const d=Math.round((parse(ex[0])-parse(TODAY))/864e5);
+    $("cd").innerHTML=`<b>⏳ الامتحان الجاي: <span dir="ltr">${esc(ex[2])}</span></b><div class="big">${d===0?"اليوم! بالتوفيق":d===1?"بكرة!":`باقي ${d} يوم`}</div><div class="stat">${esc(fmt(ex[0]))} · طيور شلوى ذاكروا ${pct}% من محاضرات الموديول</div><div class="bar"><i style="width:${pct}%"></i></div>`}
+  else $("cd").innerHTML="<b>خلصت الامتحانات 🎉</b>";
   const me=prog[mine]||{};
   $("lecs").innerHTML=LECS.map(l=>{const v=me[l.k]||0;let a=0,b=0;for(const p of Object.values(prog)){const w=p[l.k]||0;if(w>=1)a++;if(w>=2)b++}
     return `<div class="lec"><div><div dir="ltr" style="text-align:right">${esc(l.t)}</div><div class="stat">${esc(fmt(l.d))} · ذاكرها ${a} · راجعها ${b}</div></div><div><label><input type="checkbox" data-k="${esc(l.k)}" data-v="1"${v>=1?" checked":""}> ذاكرتها</label><label><input type="checkbox" data-k="${esc(l.k)}" data-v="2"${v>=2?" checked":""}> راجعتها</label></div></div>`}).join("");
@@ -566,9 +624,9 @@ $("lecs").onchange=async e=>{const c=e.target,k=c.dataset.k;if(!k||mine===null||
 const act=(c,o,ic)=>{const me=mine!==null,on=f=>!!(me&&o[f]&&o[f][mine]);
   const btn=(f,e,n)=>`<button type="button" class="like" data-like="${c}/${esc(o.id)}" data-f="${f}" aria-pressed="${on(f)}"${me?"":" disabled"}>${e} ${n}</button>`;
   return `<div class="acts">${btn("likes",ic,likes(o))}${c==="jokes"?btn("boos","🤮",boos(o)):""}${admin||(me&&o.by===mine)?`<button type="button" class="x" data-rm="${c}/${esc(o.id)}">امسح</button>`:""}</div>`};
-function renderJokes(){
+function renderJokes(){if(typing("cmIn"))return;
   const inn=mine!==null;$("jform").hidden=!inn;$("jlogin").hidden=inn;
-  $("jlist").innerHTML=jokes.filter(j=>j.month===MONTH).sort(byLikes).map((j,k)=>{const b=k===0&&likes(j);return `<div class="chalk${b?" best":""}">${b?`<span class="star">⭐ ذبة الشهر</span><br>`:""}<q>${esc(j.text)}</q><div class="who">— ${esc(nm(j.who))}${j.by!==j.who?` · نزّلها ${esc(nm(j.by))}`:""}</div>${act("jokes",j,"😂")}</div>`}).join("")||`<p class="empty">السبورة فاضية… يلا يا طيور شلوى!</p>`;
+  $("jlist").innerHTML=jokes.filter(j=>j.month===MONTH).sort(byLikes).map((j,k)=>{const b=k===0&&likes(j);return `<div class="chalk${b?" best":""}">${b?`<span class="star">⭐ ذبة الشهر</span><br>`:""}<q>${esc(j.text)}</q><div class="who">— ${esc(nm(j.who))}${j.by!==j.who?` · نزّلها ${esc(nm(j.by))}`:""}</div>${act("jokes",j,"😂")}${cms("jokes",j)}</div>`}).join("")||`<p class="empty">السبورة فاضية… يلا يا طيور شلوى!</p>`;
   const past={};for(const j of jokes)if(j.month<MONTH&&(!past[j.month]||byLikes(j,past[j.month])<0))past[j.month]=j;
   const pm=Object.keys(past).sort().reverse();
   const W=jokes.filter(j=>j.month===MONTH&&boos(j)).sort(byBoos).slice(0,3);
@@ -577,39 +635,92 @@ function renderJokes(){
   $("jworstpast").innerHTML=Object.keys(wp).sort().reverse().map(m=>`<div>${esc(m)}: «${esc(wp[m].text)}» — ${esc(nm(wp[m].who))} · 🤮 ${boos(wp[m])}</div>`).join("")||"لسّا ما خلص شهر.";
   $("jpast").innerHTML=pm.map(m=>`<div>${esc(m)}: «${esc(past[m].text)}» — ${esc(nm(past[m].who))} · 😂 ${likes(past[m])}</div>`).join("")||"لسّا ما خلص شهر.";
 }
-function renderPics(){
+function renderPics(){if(typing("cmIn"))return;
   const inn=mine!==null;$("pform").hidden=!inn;$("plogin").hidden=inn;
-  $("plist").innerHTML=pics.filter(p=>okPic(p.img)).sort(byLikes).map((p,k)=>`<figure class="ph">${k<3&&likes(p)?`<span class="badge gold">🏆 صورة السنة #${k+1}</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.cap||"صورة من طيور شلوى")}" data-z loading="lazy"><figcaption>${p.cap?`<span class="cap">${esc(p.cap)}</span>`:""}<span class="by">رفعها ${esc(nm(p.by))}</span>${act("photos",p,"❤️")}</figcaption></figure>`).join("")||`<p class="empty">علّقوا أول ذكرى هنا 📌</p>`;
+  $("plist").innerHTML=pics.filter(p=>okPic(p.img)).sort(byLikes).map((p,k)=>`<figure class="ph">${k<3&&likes(p)?`<span class="badge gold">🏆 صورة السنة #${k+1}</span>`:""}<img src="${esc(p.img)}" alt="${esc(p.cap||"صورة من طيور شلوى")}" data-z loading="lazy"><figcaption>${p.cap?`<span class="cap">${esc(p.cap)}</span>`:""}<span class="by">رفعها ${esc(nm(p.by))}</span>${act("photos",p,"❤️")}${cms("photos",p)}</figcaption></figure>`).join("")||`<p class="empty">علّقوا أول ذكرى هنا 📌</p>`;
 }
-function renderPoems(){
+function renderPoems(){if(typing("cmIn"))return;
   const inn=mine!==null;$("poform").hidden=!inn;$("pologin").hidden=inn;
   const bait=l=>{const h=l.split(/\s*[*｜|]\s*/).filter(Boolean);return h.length>1?`<div class="bait"><span>${esc(h[0])}</span><span>${esc(h.slice(1).join(" "))}</span></div>`:`<div class="bait one"><span>${esc(l)}</span></div>`};
   $("polist").innerHTML=[...poems].sort(byLikes).map((p,k)=>{const b=k===0&&likes(p);
-    return `<article class="poem${b?" best":""}">${b?`<span class="star">🔥 أقوى قصيدة بالمجلس</span>`:""}${p.text.split("\n").map(x=>x.trim()).filter(Boolean).map(bait).join("")}<div class="meta">${p.poet?`الشاعر: ${esc(p.poet)} · `:""}نزّلها ${esc(nm(p.by))}</div>${act("poems",p,"👏")}</article>`}).join("")||`<p class="empty">المجلس هادي… من يفتتح بأول بيت؟</p>`;
+    return `<article class="poem${b?" best":""}">${b?`<span class="star">🔥 أقوى قصيدة بالمجلس</span>`:""}${p.text.split("\n").map(x=>x.trim()).filter(Boolean).map(bait).join("")}<div class="meta">${p.poet?`الشاعر: ${esc(p.poet)} · `:""}نزّلها ${esc(nm(p.by))}</div>${act("poems",p,"👏")}${cms("poems",p)}</article>`}).join("")||`<p class="empty">المجلس هادي… من يفتتح بأول بيت؟</p>`;
 }
-function renderOuts(){
+function renderOuts(){if(typing("brIn")||typing("cmIn"))return;
   const card=o=>{const r=o.rsvp||{},ys=Object.keys(r).filter(k=>r[k]==="y"),ns=Object.keys(r).filter(k=>r[k]==="n"),me=r[mine],past=o.date<TODAY;
     const place=/^https?:\/\//.test(o.place)?`<a href="${esc(o.place)}" target="_blank" rel="noopener">افتح المكان بالخريطة</a>`:`${esc(o.place)} · <a href="https://maps.google.com/?q=${encodeURIComponent(o.place)}" target="_blank" rel="noopener">الخريطة</a>`;
     const names=a=>a.map(k=>esc(BIRDS[k]||"")).join("، ")||"—";
     return `<article class="out${past?" past":""}"><h3>${esc(o.title)}</h3><div class="when">${esc(fmt(o.date))} · ${esc(o.time)}</div><div>📍 ${place}</div>
       ${past?"":`<div class="rsvp"><button type="button" class="y" data-o="${esc(o.id)}" data-v="y" aria-pressed="${me==="y"}">جاي ✅</button><button type="button" class="n" data-o="${esc(o.id)}" data-v="n" aria-pressed="${me==="n"}">مو جاي ❌</button></div>`}
       <div class="stat">جاي (${ys.length}): ${names(ys)}</div><div class="stat">مو جاي (${ns.length}): ${names(ns)}</div>
+      <div class="stat">🧺 مين جايب وش: ${Object.keys(o.bring||{}).map(k=>`${esc(BIRDS[k]||"")}: ${esc(o.bring[k])}`).join("، ")||"—"}</div>
+      ${past?"":`<form class="brf" data-o="${esc(o.id)}"><input class="brIn" maxlength="40" value="${esc((o.bring||{})[mine]||"")}" placeholder="وش بتجيب؟ قهوة، حطب، عشا…" aria-label="وش بتجيب"><button class="like" type="submit">حفظ</button></form>
+      <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`طلعة طيور شلوى: ${o.title}\n${fmt(o.date)} الساعة ${o.time}\n📍 ${o.place}\nقول جاي ولا مو جاي: ${location.origin+location.pathname}#outs-s`)}">📤 أرسلها لقروب الواتساب</a>`}
+      ${past?`<div class="ophs">${pics.filter(p=>p.out===o.id&&okPic(p.img)).map(p=>`<img src="${esc(p.img)}" alt="صورة من ${esc(o.title)}" data-z loading="lazy">`).join("")}</div><label class="upl">📷 أضف صور الطلعة<input type="file" accept="image/*" multiple data-out="${esc(o.id)}" hidden></label>`:""}
       <div class="stat">نزّلها ${esc(nm(o.by))}${admin||o.by===mine?` · <button type="button" class="x" data-orm="${esc(o.id)}">امسح</button>`:""}</div></article>`};
   const up=outs.filter(o=>o.date>=TODAY).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const old=outs.filter(o=>o.date<TODAY).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
   $("olist").innerHTML=(up.map(card).join("")||`<p class="stat">ما فيه طلعات جاية. نزّلوا وحدة!</p>`)+old.map(card).join("");
 }
-$("olist").onclick=async e=>{const b=e.target.closest("[data-o],[data-orm]");if(!b||!FB||mine===null)return;
+$("olist").onclick=async e=>{const z=e.target.closest("[data-z]");if(z){$("dlgImg").src=z.src;$("dlg").showModal();return}
+  const b=e.target.closest("button[data-o],[data-orm]");if(!b||!FB||mine===null)return;
   try{if(b.dataset.orm){if(b.dataset.sure)await FB.deleteDoc(FB.doc(fsdb,"outings",b.dataset.orm));else{b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
     else{const o=outs.find(x=>x.id===b.dataset.o),cur=o&&o.rsvp&&o.rsvp[mine];await FB.updateDoc(FB.doc(fsdb,"outings",b.dataset.o),{["rsvp."+mine]:cur===b.dataset.v?FB.deleteField():b.dataset.v})}}
   catch(err){$("omsg").textContent="ما زبطت، جرّب مرة ثانية."}};
+$("olist").onsubmit=async e=>{const f=e.target.closest(".brf");if(!f)return;e.preventDefault();if(!FB||mine===null)return;
+  const v=f.querySelector(".brIn").value.trim().slice(0,40);f.querySelector(".brIn").blur();
+  try{await FB.updateDoc(FB.doc(fsdb,"outings",f.dataset.o),{["bring."+mine]:v||FB.deleteField()})}catch(err){$("omsg").textContent="ما انحفظ، جرّب مرة ثانية."}};
+$("olist").onchange=async e=>{const inp=e.target;if(!inp.dataset||!inp.dataset.out||!FB||mine===null)return;
+  const o=outs.find(x=>x.id===inp.dataset.out),lab=inp.parentElement;lab.firstChild.textContent="جاري رفع الصور…";
+  try{for(const f of inp.files){const img=await shrink(f,1280);await FB.addDoc(FB.collection(fsdb,"photos"),{img,cap:(o&&o.title||"").slice(0,120),by:mine,at:Date.now(),likes:{},out:inp.dataset.out})}}
+  catch(err){lab.firstChild.textContent="ما انرفعت، جرّب صورة ثانية"}};
 $("odate").min=TODAY;
 $("oform").onsubmit=async e=>{e.preventDefault();if(!FB||mine===null)return;
   const o={title:$("otitle").value.trim().slice(0,80),date:$("odate").value,time:$("otime").value,place:$("oplace").value.trim().slice(0,200),by:mine,at:Date.now(),rsvp:{[mine]:"y"}};
   if(!o.title||!o.date||!o.time||!o.place)return;$("omsg").textContent="جاري النشر…";
   try{await FB.addDoc(FB.collection(fsdb,"outings"),o);$("oform").reset();$("omsg").textContent="انحطت الطلعة، وأنت جاي ✅"}catch(err){$("omsg").textContent="ما انحفظت، جرّب مرة ثانية."}};
-const renderAll=()=>{renderFlock();renderCheck();renderJokes();renderPoems();renderPics();renderOuts()};
+// كل قسم صفحة لحاله: الرابط بعد # يحدد الصفحة
+let page="birds";
+function route(){let h=decodeURIComponent(location.hash.slice(1))||"birds",anchor=null;
+  if(/^p\d+$/.test(h)){anchor=h;h="birds"}
+  const t=document.querySelector(`section[data-page~="${CSS.escape(h)}"]`);
+  if(!t||(t.classList.contains("priv")&&mine===null)||(t.classList.contains("admonly")&&!admin))h="birds";
+  page=h;document.querySelectorAll("[data-page]").forEach(e=>e.classList.toggle("off",!e.dataset.page.split(" ").includes(h)));
+  document.querySelectorAll(".nav a[href^='#']").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  seen(h);if(anchor&&$(anchor))$(anchor).scrollIntoView({block:"center"});else scrollTo(0,0)}
+addEventListener("hashchange",route);
+// «جديد» على الأقسام اللي نزل فيها شي من آخر زيارة
+const FEEDS={jokes:()=>jokes,poetry:()=>poems,pics:()=>pics,"outs-s":()=>outs};
+const getSeen=k=>{try{return +localStorage.getItem("seen:"+k)||0}catch(e){return 0}};
+function seen(k){if(!FEEDS[k])return;try{localStorage.setItem("seen:"+k,Date.now())}catch(e){}badges()}
+function badges(){for(const k in FEEDS){const a=document.querySelector(`.nav a[href="#${k}"]`);if(!a)continue;a.dataset.label=a.dataset.label||a.textContent;
+  const last=getSeen(k);if(!last){try{localStorage.setItem("seen:"+k,Date.now())}catch(e){}}
+  const n=k===page||!last?0:FEEDS[k]().filter(x=>x.at>last&&x.by!==mine).length;a.innerHTML=esc(a.dataset.label)+(n?` <span class="nb" aria-label="${n} جديد">${n}</span>`:"")}}
+// تنبيهات المتصفح وقت ما الموقع أو التطبيق مفتوح
+const T0=Date.now(),told=new Set();
+function notifyNew(){if(!("Notification" in window)||Notification.permission!=="granted"||mine===null)return;
+  const L=[...jokes.map(x=>["ذبة جديدة 😂",x.text,"#jokes",x]),...poems.map(x=>["قصيدة جديدة في بيت الشعر",x.text.split("\n")[0],"#poetry",x]),...outs.map(x=>["طلعة جديدة: "+x.title,fmt(x.date)+" "+x.time,"#outs-s",x])];
+  for(const [t,b,h,x] of L){if(x.at>T0&&x.by!==mine&&!told.has(x.id)){told.add(x.id);
+    const o={body:(BIRDS[x.by]||"")+": "+String(b).slice(0,90),icon:"icon-192.png",data:location.origin+location.pathname+h};
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o));else try{new Notification(t,o)}catch(e){}}}}
+$("notifBtn").onclick=async()=>{if(!("Notification" in window)){$("msg").textContent="جوالك ما يدعم التنبيهات من المتصفح. نزّل التطبيق أول.";return}
+  const r=await Notification.requestPermission();$("notifBtn").textContent=r==="granted"?"🔔 التنبيهات شغّالة":"🔕 التنبيهات مقفلة من المتصفح"};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("instBtn").hidden=false});
+$("instBtn").onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$("instBtn").hidden=true};
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$("iosHint").hidden=false;
+// الإدارة: الإيميلات في Firebase، والمشرف بس يشوفها
+function renderMembers(){$("mbird").innerHTML=opts(null);
+  $("mlist").innerHTML=[...members].sort((a,b)=>a.idx-b.idx).map(m=>`<div class="mem"><b>${esc(BIRDS[m.idx]||"؟")}</b> <code>${esc(m.id)}</code>${m.admin?` <span class="badge gold">مشرف</span>`:""}${m.id===myEmail?"":` <button type="button" class="x" data-mrm="${esc(m.id)}">شيل</button>`}</div>`).join("")||`<p class="stat">ما فيه أعضاء.</p>`}
+$("mform").onsubmit=async e=>{e.preventDefault();if(!FB||!admin)return;const em=$("memail").value.trim().toLowerCase(),i=+$("mbird").value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!BIRDS[i]){$("mmsg").textContent="اكتب إيميل صحيح واختر الطير.";return}
+  try{await FB.setDoc(FB.doc(fsdb,"members",em),{idx:i,admin:$("madmin").checked});$("mform").reset();$("mmsg").textContent="انحفظ ✓"}catch(err){$("mmsg").textContent="ما انحفظ، جرّب مرة ثانية."}};
+$("mlist").onclick=async e=>{const b=e.target.closest("[data-mrm]");if(!b||!FB||!admin)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية";return}
+  try{await FB.deleteDoc(FB.doc(fsdb,"members",b.dataset.mrm))}catch(err){$("mmsg").textContent="ما انشال، جرّب مرة ثانية."}};
+let myEmail="";
+const renderAll=()=>{renderFlock();renderCheck();renderJokes();renderPoems();renderPics();renderOuts();badges();notifyNew()};
 for(const id of ["jlist","jworst","polist","plist"])$(id).onclick=async e=>{
+  const cr=e.target.closest("[data-cmrm]");if(cr){if(!FB||mine===null)return;if(cr.dataset.sure){try{await FB.deleteDoc(FB.doc(fsdb,"comments",cr.dataset.cmrm))}catch(err){}}else{cr.dataset.sure=1;cr.textContent="متأكد؟"}return}
   const z=e.target.closest("[data-z]");if(z){$("dlgImg").src=z.src;$("dlg").showModal();return}
   const b=e.target.closest("[data-like],[data-rm]");if(!b||!FB||mine===null)return;
   const [c,did]=(b.dataset.like||b.dataset.rm).split("/"),ref=FB.doc(fsdb,c,did),out=$(c==="jokes"?"jmsg":c==="poems"?"pomsg":"pmsg");
@@ -655,7 +766,7 @@ $("people").onchange=async e=>{if(e.target.id!=="avIn"||!FB||mine===null)return;
   try{crop.img=await createImageBitmap(f)}catch(err){e.target.parentElement.firstChild.textContent="ما قدرنا نفتح الصورة، جرّب ثانية";return}
   crop.z=1;crop.x=crop.y=0;crop.lab=e.target.parentElement;$("cropZoom").value=1;$("cropDlg").showModal();cropFit()};
 
-render();sched();renderAll();
+render();sched();renderAll();route();
 (async()=>{
   const C=window.SHALWA||{};
   if(!C.firebase||!C.firebase.apiKey){$("msg").textContent="الموقع ما انربط بـ Firebase لين الحين.";$("login").hidden=true;return}
@@ -669,21 +780,21 @@ render();sched();renderAll();
   feed("jokes",a=>jokes=a.filter(j=>typeof j.text==="string"&&Number.isInteger(j.who)));
   feed("photos",a=>pics=a);
   feed("poems",a=>poems=a.filter(p=>typeof p.text==="string"&&Number.isInteger(p.by)));
+  feed("comments",a=>comments=a.filter(x=>typeof x.on==="string"&&typeof x.text==="string"&&Number.isInteger(x.by)));
   db={set:(id,o)=>F.setDoc(F.doc(fs,"checkins",id),o),del:id=>F.deleteDoc(F.doc(fs,"checkins",id))};
-  const ADM=(C.admins||[]).map(x=>x.toLowerCase());
-  const MEM=Object.fromEntries(Object.entries(C.members||{}).map(([k,v])=>[k.toLowerCase(),v]));
   $("login").onclick=async()=>{const p=new A.GoogleAuthProvider();
     try{await A.signInWithPopup(auth,p)}catch(e){if(/popup|not-supported/.test(e.code||""))A.signInWithRedirect(auth,p);else $("msg").textContent="ما قدرنا ندخلك، جرّب مرة ثانية."}};
   $("logout").onclick=()=>A.signOut(auth);
   let subs=[];
-  A.onAuthStateChanged(auth,u=>{
-    const em=u?(u.email||"").toLowerCase():"";
-    me=u?u.uid:null;admin=!!u&&ADM.includes(em);
-    mine=u&&Number.isInteger(MEM[em])?MEM[em]:null;
+  A.onAuthStateChanged(auth,async u=>{
+    const em=u?(u.email||"").toLowerCase():"";let md=null;myEmail=em;
+    if(u){try{const d=await F.getDoc(F.doc(fs,"members",em));if(d.exists())md=d.data()}catch(e){}} // قائمة الأعضاء في Firebase مو بالصفحة
+    me=u?u.uid:null;mine=md&&Number.isInteger(md.idx)&&BIRDS[md.idx]?md.idx:null;admin=mine!==null&&md.admin===true;
     $("adm").hidden=!admin;$("login").hidden=!!u;$("acct").hidden=!u;$("acctName").textContent=u?(mine!==null?"طير شلوى "+BIRDS[mine]:(u.email||"")):"";
-    subs.forEach(f=>f());subs=[];gate();
+    subs.forEach(f=>f());subs=[];gate();route();
     if(mine===null){rows=[];prog={};outs=[];render();sched();renderAll();$("msg").textContent=u?"مانت بطير شلوى، صرّف نفسك.":"سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
     $("jwho").innerHTML=opts(mine);renderAll();
+    if(admin)subs.push(F.onSnapshot(F.collection(fs,"members"),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));renderMembers()},()=>{}));
     subs.push(F.onSnapshot(F.collection(fs,"outings"),s=>{outs=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>typeof o.date==="string"&&typeof o.title==="string");renderOuts()},()=>{}));
     subs.push(F.onSnapshot(F.collection(fs,"progress"),s=>{prog={};for(const d of s.docs)prog[d.id]=d.data().done||{};renderCheck();renderFlock()},()=>{}));
     $("msg").textContent="";

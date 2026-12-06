@@ -1,0 +1,16 @@
+{
+  "name": "طيور شلوى",
+  "short_name": "طيور شلوى",
+  "description": "تحضير وذبات وبيت شعر وطلعات طيور شلوى",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4a0f22",
+  "theme_color": "#4a0f22",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
