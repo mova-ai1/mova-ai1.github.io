@@ -114,7 +114,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 /* إحصائيات وتعليقات */
 details.keep{margin-top:8px}details.keep summary{cursor:pointer;font-weight:700;color:var(--wine);min-height:32px}
 .st ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
-.cm summary{color:inherit;opacity:.85;font-size:15px}.cmi{font-size:15px;margin:4px 0}
+.cm summary{display:inline-block;list-style:none;background:var(--gold);color:var(--wine);font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px;min-height:0}.cm summary::-webkit-details-marker{display:none}.cmi{font-size:15px;margin:4px 0}
 .cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;min-width:0;font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
 .chalkboard .cmf input,.inside .cmf input{background:rgba(255,255,255,.1);color:inherit;border-color:rgba(255,255,255,.25)}
 .ph .cm{color:#2a1a10}
@@ -403,7 +403,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="pane" id="mlist"></div>
 </div></section>
 
-<footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef"><button type="button" class="go" id="instBtn" hidden style="width:auto;margin-bottom:12px">📲 نزّل تطبيق طيور شلوى</button><p id="iosHint" hidden style="margin:0 0 12px">بالآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية» وينزل لك كتطبيق.</p>تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></footer>
+<footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef"><button type="button" class="go" id="instBtn" hidden style="width:auto;margin-bottom:12px">📲 نزّل تطبيق طيور شلوى</button><p id="iosHint" hidden style="margin:0 auto 12px;max-width:420px;line-height:1.9">افتح الموقع من سفاري، اضغط زر المشاركة ⬆️ تحت، انزل واختر «إضافة إلى الشاشة الرئيسية»، بعدين «إضافة». ويصير عندك تطبيق طيور شلوى 🕊️</p>تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></footer>
 
 <dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
 <dialog id="cropDlg" class="cropdlg" aria-labelledby="cropT">
@@ -706,8 +706,8 @@ $("notifBtn").onclick=async()=>{if(!("Notification" in window)){$("msg").textCon
   const r=await Notification.requestPermission();$("notifBtn").textContent=r==="granted"?"🔔 التنبيهات شغّالة":"🔕 التنبيهات مقفلة من المتصفح"};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("instBtn").hidden=false});
-$("instBtn").onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$("instBtn").hidden=true};
-if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$("iosHint").hidden=false;
+$("instBtn").onclick=async()=>{if(!instEv){$("iosHint").hidden=!$("iosHint").hidden;return}instEv.prompt();await instEv.userChoice;instEv=null;$("instBtn").hidden=true};
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$("instBtn").hidden=false;
 // الإدارة: الإيميلات في Firebase، والمشرف بس يشوفها
 function renderMembers(){$("mbird").innerHTML=opts(null);
   $("mlist").innerHTML=[...members].sort((a,b)=>a.idx-b.idx).map(m=>`<div class="mem"><b>${esc(BIRDS[m.idx]||"؟")}</b> <code>${esc(m.id)}</code>${m.admin?` <span class="badge gold">مشرف</span>`:""}${m.id===myEmail?"":` <button type="button" class="x" data-mrm="${esc(m.id)}">شيل</button>`}</div>`).join("")||`<p class="stat">ما فيه أعضاء.</p>`}
