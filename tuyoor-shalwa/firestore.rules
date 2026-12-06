@@ -10,6 +10,10 @@ service cloud.firestore {
     }
     function mine() { return get(mdoc()).data.idx; }
     function isAdmin() { return member() && get(mdoc()).data.get('admin', false) == true; }
+    // the admin can edit or delete anything on the site (the members list keeps its own rules below)
+    match /{col}/{doc} {
+      allow write: if isAdmin() && col != 'members';
+    }
     match /members/{e} {
       allow read: if request.auth != null && (e == email() || isAdmin());
       allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['idx', 'admin'])
@@ -117,6 +121,27 @@ service cloud.firestore {
         && request.resource.data.time is string && (request.resource.data.time == '' || request.resource.data.time.matches('^[0-9]{2}:[0-9]{2}$'))
         && request.resource.data.by == mine() && request.resource.data.at is int;
       allow delete: if isAdmin() || (member() && resource.data.by == mine());
+    }
+    // members only: group collections. The bird who posts it collects; each other bird only ticks his own «paid»
+    match /kitty/{id} {
+      allow read: if member();
+      allow create: if member() && request.resource.data.keys().hasOnly(['title', 'amount', 'by', 'at', 'paid'])
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
+        && request.resource.data.amount is int && request.resource.data.amount > 0 && request.resource.data.amount <= 100000
+        && request.resource.data.by == mine() && request.resource.data.at is int && request.resource.data.paid == {};
+      allow update: if member() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid'])
+        && request.resource.data.paid.diff(resource.data.paid).affectedKeys().hasOnly([string(mine())])
+        && request.resource.data.paid.get(string(mine()), true) == true;
+      allow delete: if isAdmin() || (member() && resource.data.by == mine());
+    }
+    // members only: messages to everyone (to = -1) or to one bird; each bird reads his own, everyone's, and what he sent
+    match /messages/{id} {
+      allow read: if member() && (resource.data.to == -1 || resource.data.to == mine() || resource.data.by == mine());
+      allow create: if member() && request.resource.data.keys().hasOnly(['to', 'text', 'by', 'at', 'email'])
+        && request.resource.data.to is int && request.resource.data.to >= -1 && request.resource.data.to < 12
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && request.resource.data.by == mine() && request.resource.data.at is int && request.resource.data.email is bool;
+      allow delete: if member() && resource.data.by == mine();
     }
     // comments on jokes, poems and photos: public read, members write, own/admin delete
     match /comments/{id} {
