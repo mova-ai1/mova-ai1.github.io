@@ -21,7 +21,8 @@
    PICTURE: a falconer in shemagh with a falcon on his fist against a desert sunset, gold title in the sky.
    COLOUR and TYPE: wine #4a0f22 dominant, warm white support, gold #f2b632 accent, coral for late; Cairo (Lalezar only for the logo).
    LAYOUT: hero with check-in card, then today's roll, leaderboard, full term schedule. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf6f3,#1a070e);--ink:light-dark(#2a0c16,#f7ece8);--mute:light-dark(#66464f,#c9aab3);--card:light-dark(#fff,#2a0f19);--line:light-dark(#ecdcd6,#43202b);--wine:#4a0f22;--gold:#f2b632;--coral:#ef5b4c;--ok:#2f9e6b}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f3,#1a070e);--ink:light-dark(#2a0c16,#f7ece8);--mute:light-dark(#66464f,#c9aab3);--card:light-dark(#fff,#2a0f19);--line:light-dark(#ecdcd6,#43202b);--wine:#4a0f22;--gold:#f2b632;--coral:#ef5b4c;
+  --wt:light-dark(#4a0f22,#f6c453);--goldT:light-dark(#8a5a00,#f6c453);--coralT:light-dark(#c2352a,#ff8f84);--ok:#2f9e6b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip}
@@ -51,14 +52,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .bird{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
 .bird img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;cursor:zoom-in}
 .bird .n{font-weight:700}.bird small{display:block;color:var(--mute)}
-.late{color:var(--coral);font-weight:700}.here{color:var(--ok);font-weight:700}
+.late{color:var(--coralT);font-weight:700}.here{color:var(--ok);font-weight:700}
 .x{margin-inline-start:auto;background:none;color:var(--mute);font-size:14px;padding:6px 8px;min-height:36px}
 .board{display:grid;gap:8px}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .rk{font-weight:800;font-size:28px;text-align:center;color:var(--mute)}
-.row.top1{background:linear-gradient(90deg,rgba(242,182,50,.25),var(--card));border-color:var(--gold)}.row.top1 .rk{color:var(--gold)}
+.row.top1{background:linear-gradient(90deg,rgba(242,182,50,.25),var(--card));border-color:var(--gold)}.row.top1 .rk{color:var(--goldT)}
 .row.bad{border-color:rgba(239,91,76,.5)}
-.tt{font-size:15px;color:var(--mute)}.row.top1 .tt,.row.top2 .tt,.row.top3 .tt{color:#b07d10}.row.bad .tt{color:var(--coral)}
+.tt{font-size:15px;color:var(--mute)}.row.top1 .tt,.row.top2 .tt,.row.top3 .tt{color:var(--goldT);font-weight:700}.row.bad .tt{color:var(--coralT);font-weight:700}
 .bar{height:6px;background:var(--line);border-radius:4px;margin-top:6px}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
 .pts{font-weight:800;font-size:26px;white-space:nowrap}
 .weeks{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
@@ -70,14 +71,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .day h3 span{font-weight:400;color:var(--mute);font-size:14px}
 .it{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
 .it time{font-weight:700;white-space:nowrap;direction:ltr;text-align:right}
-.it.e .t{color:var(--coral);font-weight:700}.it.x{color:var(--mute)}
+.it.e .t{color:var(--coralT);font-weight:700}.it.x{color:var(--mute)}
 .it .w{color:var(--mute);font-size:14px}
 .note{font-size:15px;color:var(--mute)}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:18px}
 .cell{border-radius:12px;padding:8px 10px;border:1px solid var(--line);background:var(--card);font-size:14px;line-height:1.35}
 .cell b{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .cell.yes{background:rgba(47,158,107,.14);border-color:var(--ok)}.cell.yes span{color:var(--ok);font-weight:700}
-.cell.no{background:rgba(239,91,76,.1);border-color:rgba(239,91,76,.55)}.cell.no span{color:var(--coral);font-weight:700}
+.cell.no{background:rgba(239,91,76,.1);border-color:rgba(239,91,76,.55)}.cell.no span{color:var(--coralT);font-weight:700}
 .cell.soon span{color:var(--mute)}.cell.now{outline:2px solid var(--gold)}
 dialog{border:0;border-radius:16px;padding:0;max-width:92vw;background:#000}dialog img{display:block;max-width:92vw;max-height:85vh}
 dialog::backdrop{background:rgba(0,0,0,.7)}
@@ -112,14 +113,14 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .nav a[aria-current=page]{background:rgba(255,255,255,.18);box-shadow:inset 0 -3px 0 var(--gold)}
 .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-inline-start:4px;border-radius:999px;background:var(--gold);color:#2b0713;font-size:12px;font-weight:800}
 /* إحصائيات وتعليقات */
-details.keep{margin-top:8px}details.keep summary{cursor:pointer;font-weight:700;color:var(--wine);min-height:32px}
+details.keep{margin-top:8px}details.keep summary{cursor:pointer;font-weight:700;color:var(--wt);min-height:32px}
 .st ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
 .cm summary,.st summary{display:inline-block;list-style:none;background:var(--gold);color:var(--wine);font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px;min-height:0}.cm summary::-webkit-details-marker,.st summary::-webkit-details-marker{display:none}.cmi{font-size:15px;margin:4px 0}
 .cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;min-width:0;font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
 .chalkboard .cmf input,.inside .cmf input{background:rgba(255,255,255,.1);color:inherit;border-color:rgba(255,255,255,.25)}
 .ph .cm{color:#2a1a10}
 /* عدّاد الامتحان */
-.countdown{border-inline-start:6px solid var(--gold)}.countdown .big{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--wine);line-height:1.3}
+.countdown{border-inline-start:6px solid var(--gold)}.countdown .big{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--wt);line-height:1.3}
 /* الطلعات: جايب وش وصورها */
 .brf{display:flex;gap:6px;margin:6px 0}.brf input{flex:1;min-width:0;font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
 .ophs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ophs img{width:72px;height:72px;object-fit:cover;border-radius:10px;cursor:zoom-in}
@@ -188,11 +189,11 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 .imp{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--line);border-radius:16px;padding:16px}
 .imp.warm{border-inline-start-color:var(--gold)}.imp.hot{border-inline-start-color:var(--coral);background:light-dark(#fff3f1,#2f0f16)}.imp.done{opacity:.6}
 .imp .k{font-size:14px;font-weight:800;color:var(--mute)}.imp h3{margin:2px 0 4px;font-size:20px}
-.imp .big{font-size:clamp(24px,4vw,30px);font-weight:800;color:light-dark(#4a0f22,#f2b632);line-height:1.35}.imp.hot .big{color:var(--coral)}
+.imp .big{font-size:clamp(24px,4vw,30px);font-weight:800;color:var(--wt);line-height:1.35}.imp.hot .big{color:var(--coralT)}
 .outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:12px}
 .out{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:16px;padding:16px}
 .out.past{opacity:.65;border-inline-start-color:var(--line)}
-.out h3{margin:0 0 6px;font-size:20px}.out .when{font-weight:700;color:var(--wine)}
+.out h3{margin:0 0 6px;font-size:20px}.out .when{font-weight:700;color:var(--wt)}
 .out .rsvp{display:flex;gap:8px;margin:10px 0 6px}.out .rsvp button{flex:1;background:var(--line);color:var(--ink);min-height:44px}
 .out .rsvp button[aria-pressed=true].y{background:var(--ok);color:#fff}.out .rsvp button[aria-pressed=true].n{background:var(--coral);color:#fff}
 .pane input[type=date],.pane input[type=time]{width:100%;font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:44px}
@@ -316,7 +317,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <p class="note">علّم على كل محاضرة: ذاكرتها ولا راجعتها. الكل يشوف وين وصل الثاني.</p>
   <div class="board" id="prog"></div>
   <div class="pane" id="lecs" style="margin-top:16px"></div>
-  <div class="msg" id="ckMsg" role="status" style="color:var(--coral)"></div>
+  <div class="msg" id="ckMsg" role="status" style="color:var(--coralT)"></div>
 </div></section>
 
 <section class="band priv" id="outs-s" data-page="outs-s" hidden><div class="wrap">
