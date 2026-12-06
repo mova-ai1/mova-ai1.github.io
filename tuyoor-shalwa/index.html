@@ -114,8 +114,10 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-inline-start:4px;border-radius:999px;background:var(--gold);color:#2b0713;font-size:12px;font-weight:800}
 /* إحصائيات وتعليقات */
 details.keep{margin-top:8px}details.keep summary{cursor:pointer;font-weight:700;color:var(--wt);min-height:32px}
+#instBtn[hidden]{display:none!important}
+.sm{font-size:.78em;font-weight:400;color:var(--mute)}.ck .sm{color:rgba(255,255,255,.72)}
 .st ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
-.cm summary,.st summary{display:inline-block;list-style:none;background:var(--gold);color:var(--wine);font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px;min-height:0}.cm summary::-webkit-details-marker,.st summary::-webkit-details-marker{display:none}.cmi{font-size:15px;margin:4px 0}
+details.keep.cm summary,details.keep.st summary{display:inline-block;list-style:none;background:#6e1532;color:#fff;border-bottom:3px solid var(--gold);font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px;min-height:0}.cm summary::-webkit-details-marker,.st summary::-webkit-details-marker{display:none}.cmi{font-size:15px;margin:4px 0}
 .cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;min-width:0;font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
 .chalkboard .cmf input,.inside .cmf input{background:rgba(255,255,255,.1);color:inherit;border-color:rgba(255,255,255,.25)}
 .ph .cm{color:#2a1a10}
@@ -145,7 +147,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 .pane input[type=file]{color:var(--ink)}
 .btn{background:var(--wine);color:#fff;width:auto}
 .pane select{background:var(--card);color:var(--ink);border-color:var(--line)}
-.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.tl select{width:auto}
+.tl{display:grid;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line)}.tl:last-of-type{border-bottom:0}.tl b{font-size:18px}.tl select{width:100%}
 .lec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
 .lec label{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 12px;font-weight:400;min-height:44px}
 .lec input{width:20px;height:20px;accent-color:var(--wine)}
@@ -213,9 +215,9 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
       <form class="ck" id="ck">
         <div class="priv" hidden>
         <div id="todayLine">تحضير اليوم</div>
-        <label for="day">أي يوم؟ (تقدر تختار يوم قبل للتعديل)</label>
+        <label for="day">أي يوم؟ <span class="sm">(تقدر تختار يوم قبل للتعديل)</span></label>
         <select id="day"></select>
-        <label for="pic">إثبات بالتصوير في الكلية (اختياري، +5 نقاط)</label>
+        <label for="pic">إثبات بالتصوير في الكلية <span class="sm">(اختياري، +5 نقاط)</span></label>
         <input id="pic" type="file" accept="image/*">
         <button class="go" id="goBtn" type="submit">أنا حضّرت الشباب اليوم</button>
         </div>
@@ -305,7 +307,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <form class="pane" id="iform">
     <div class="two"><div><label for="ikind">النوع</label><select id="ikind"><option>اختبار</option><option>كويز</option><option>واجب</option><option>تسليم</option><option>غيره</option></select></div>
       <div><label for="ititle">وش هو؟</label><input id="ititle" type="text" maxlength="80" required placeholder="مثلاً: Renal OSCE، واجب الفارما"></div></div>
-    <div class="two"><div><label for="idate">التاريخ</label><input id="idate" type="date" required></div><div><label for="itime">الساعة (اختياري)</label><input id="itime" type="time"></div></div>
+    <div class="two"><div><label for="idate">التاريخ</label><input id="idate" type="date" required></div><div><label for="itime">الساعة <span class="sm">(اختياري)</span></label><input id="itime" type="time"></div></div>
     <button class="go btn" type="submit">سجّلها</button>
   </form>
   <div class="msg" id="imsg" role="status" style="color:var(--mute)"></div>
@@ -326,7 +328,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <form class="pane" id="oform">
     <label for="otitle">وش الطلعة؟</label><input id="otitle" type="text" maxlength="80" required placeholder="مثلاً: كشتة، عشاء، قهوة">
     <div class="two"><div><label for="odate">التاريخ</label><input id="odate" type="date" required></div><div><label for="otime">الوقت</label><input id="otime" type="time" required></div></div>
-    <label for="oplace">المكان (اسم أو رابط قوقل ماب)</label><input id="oplace" type="text" maxlength="200" required>
+    <label for="oplace">المكان <span class="sm">(اسم أو رابط قوقل ماب)</span></label><input id="oplace" type="text" maxlength="200" required>
     <button class="go btn" type="submit">نزّل الطلعة</button>
   </form>
   <div class="msg" id="omsg" role="status" style="color:var(--mute)"></div>
@@ -390,7 +392,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="inside"><div id="polist"></div></div>
   <form class="pane" id="poform" hidden>
     <label for="potext">الأبيات</label><textarea id="potext" rows="4" maxlength="1500" required placeholder="على قدر أهل العزم تأتي العزائم * وتأتي على قدر الكرام المكارم"></textarea>
-    <label for="popoet">الشاعر (اختياري)</label><input id="popoet" type="text" maxlength="60" placeholder="مثلاً: المتنبي، أو اكتب اسمك إذا هي لك">
+    <label for="popoet">الشاعر <span class="sm">(اختياري)</span></label><input id="popoet" type="text" maxlength="60" placeholder="مثلاً: المتنبي، أو اكتب اسمك إذا هي لك">
     <button class="go btn" type="submit">انشرها بالمجلس</button>
   </form>
   <div class="msg" id="pomsg" role="status" style="color:var(--mute)"></div>
@@ -402,7 +404,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <p class="note">ارفعوا صوركم، وأكثر ثلاث صور عليها قلوب هي صور السنة.</p>
   <form class="pane" id="pform" hidden>
     <label for="pfile">الصورة</label><input id="pfile" type="file" accept="image/*" required>
-    <label for="pcap">وش القصة؟ (اختياري)</label><input id="pcap" type="text" maxlength="120">
+    <label for="pcap">وش القصة؟ <span class="sm">(اختياري)</span></label><input id="pcap" type="text" maxlength="120">
     <button class="go btn" type="submit">ارفعها</button>
   </form>
   <div class="msg" id="pmsg" role="status" style="color:var(--mute)"></div>
@@ -423,7 +425,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
   <div class="pane" id="mlist"></div>
 </div></section>
 
-<footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef"><button type="button" class="go" id="instBtn" hidden style="width:auto;margin-bottom:12px">📲 نزّل تطبيق طيور شلوى</button><p id="iosHint" hidden style="margin:0 auto 12px;max-width:420px;line-height:1.9">افتح الموقع من سفاري، اضغط زر المشاركة ⬆️ تحت، انزل واختر «إضافة إلى الشاشة الرئيسية»، بعدين «إضافة». ويصير عندك تطبيق طيور شلوى 🕊️</p>تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></footer>
+<footer class="band" style="text-align:center;background:var(--wine);color:#fff4ef"><button type="button" class="go" id="instBtn" hidden style="width:auto;display:block;margin:0 auto 14px">📲 نزّل تطبيق طيور شلوى</button><p id="iosHint" hidden style="margin:0 auto 12px;max-width:420px;line-height:1.9">افتح الموقع من سفاري، اضغط زر المشاركة ⬆️ تحت، انزل واختر «إضافة إلى الشاشة الرئيسية»، بعدين «إضافة». ويصير عندك تطبيق طيور شلوى 🕊️</p><div>تابعونا على انستقرام: <a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" dir="ltr">@6uyoor_shalwa</a></div></footer>
 
 <dialog id="dlg"><img id="dlgImg" alt="صورة الإثبات"></dialog>
 <dialog id="cropDlg" class="cropdlg" aria-labelledby="cropT">
@@ -609,7 +611,7 @@ function renderFlock(){
   const a=document.activeElement;if(a&&(["bio","v0","v1","v2","v3"].includes(a.id)||(a.value&&a.classList.contains("cmIn"))))return; // لا تمسح اللي يكتبه
   const W=winners(),inn=mine!==null,myv=votes.find(v=>v.month===MONTH&&v.by===mine);
   $("titles").innerHTML=TITLES.map((t,k)=>{const w=W[k],sel=myv&&myv.picks?myv.picks[k]:null;
-    return `<div class="tl"><b>${esc(t)} هالشهر:</b> ${w?`${esc(nm(w.i))} <span class="stat">(${w.n} صوت)</span>`:`<span class="stat">ما أحد صوّت</span>`}${inn?`<label class="sr" for="v${k}">صوتك لـ${esc(t)}</label><select id="v${k}"><option value="">صوتك؟</option>${opts(sel)}</select>`:""}</div>`}).join("")
+    return `<div class="tl"><div><b>${esc(t)}</b><div class="sm">${w?`المتصدر هالشهر: ${esc(nm(w.i))} · ${w.n} صوت`:"ما أحد صوّت للحين"}</div></div>${inn?`<label class="sr" for="v${k}">صوتك لـ${esc(t)}</label><select id="v${k}"><option value="">صوتك؟</option>${opts(sel)}</select>`:""}</div>`}).join("")
     +(inn?`<button type="button" class="go btn" id="voteBtn">صوّت</button>`:`<p class="stat">التصويت لطيور شلوى بس.</p>`);
   $("pride").innerHTML=PRIDE.map(([i,t])=>`<a class="medal" href="#p${i}" style="text-decoration:none"><div class="face"${faceCss(i,120)} aria-hidden="true"></div><div><b>${esc(t)}</b><span>${esc(nm(i))}</span></div></a>`).join("");
   $("people").innerHTML=BIRDS.map((n,i)=>{const f=FACES[i],P=Object.values(prog[i]||{}),own=profiles[i]&&okPic(profiles[i].photo)?profiles[i].photo:PICS[i],face=faceCss(i,88);
