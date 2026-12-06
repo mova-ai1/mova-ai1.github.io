@@ -184,6 +184,11 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
 .inside .empty{font-family:Amiri,serif;font-size:24px;text-align:center;margin:28px 0}
 @media(max-width:600px){.bait{grid-template-columns:1fr;gap:0}.bait span:nth-child(2){padding-inline-start:2em}}
 /* طلعات طيور شلوى */
+.imps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}
+.imp{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--line);border-radius:16px;padding:16px}
+.imp.warm{border-inline-start-color:var(--gold)}.imp.hot{border-inline-start-color:var(--coral);background:light-dark(#fff3f1,#2f0f16)}.imp.done{opacity:.6}
+.imp .k{font-size:14px;font-weight:800;color:var(--mute)}.imp h3{margin:2px 0 4px;font-size:20px}
+.imp .big{font-size:clamp(24px,4vw,30px);font-weight:800;color:light-dark(#4a0f22,#f2b632);line-height:1.35}.imp.hot .big{color:var(--coral)}
 .outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:12px}
 .out{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:16px;padding:16px}
 .out.past{opacity:.65;border-inline-start-color:var(--line)}
@@ -262,7 +267,21 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border-radius:1
     </div>
   </div>
 </header>
-<nav class="nav" aria-label="أقسام الموقع"><a href="#birds">طيور شلوى</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#poetry">بيت الشعر</a><a href="#pics">صور السنة</a><a href="#outs-s" class="priv" hidden>الطلعات</a><a href="#sched-s" class="priv" hidden>الجدول</a><a href="#admin-s" class="admonly" hidden>الإدارة</a><a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="margin-inline-start:auto">انستقرام @6uyoor_shalwa</a></nav>
+<nav class="nav" aria-label="أقسام الموقع"><a href="#imp-s" class="priv" hidden>المهم ⏰</a><a href="#birds">طيور شلوى</a><a href="#roll-s" class="priv" hidden>التحضير</a><a href="#check" class="priv" hidden>تشيك ليست الموديول</a><a href="#jokes">ذبات الشهر</a><a href="#poetry">بيت الشعر</a><a href="#pics">صور السنة</a><a href="#outs-s" class="priv" hidden>الطلعات</a><a href="#sched-s" class="priv" hidden>الجدول</a><a href="#admin-s" class="admonly" hidden>الإدارة</a><a href="https://www.instagram.com/6uyoor_shalwa/" target="_blank" rel="noopener" style="margin-inline-start:auto">انستقرام @6uyoor_shalwa</a></nav>
+
+<section class="band priv" id="imp-s" data-page="imp-s" hidden><div class="wrap">
+  <h2>المهم ⏰</h2>
+  <p class="note">الواجبات والاختبارات الجاية، وكل وحدة لها عداد لين موعدها. أي طير يقدر يسجّل.</p>
+  <div class="imps" id="ilist"></div>
+  <h2 style="margin-top:26px;font-size:22px">سجّل شي مهم</h2>
+  <form class="pane" id="iform">
+    <div class="two"><div><label for="ikind">النوع</label><select id="ikind"><option>اختبار</option><option>كويز</option><option>واجب</option><option>تسليم</option><option>غيره</option></select></div>
+      <div><label for="ititle">وش هو؟</label><input id="ititle" type="text" maxlength="80" required placeholder="مثلاً: Renal OSCE، واجب الفارما"></div></div>
+    <div class="two"><div><label for="idate">التاريخ</label><input id="idate" type="date" required></div><div><label for="itime">الساعة (اختياري)</label><input id="itime" type="time"></div></div>
+    <button class="go btn" type="submit">سجّلها</button>
+  </form>
+  <div class="msg" id="imsg" role="status" style="color:var(--mute)"></div>
+</div></section>
 
 <section class="band" id="birds" data-page="birds"><div class="wrap">
   <h2>تعرّف على طيور شلوى</h2>
@@ -552,7 +571,7 @@ const FACES=[[580,82],[882,78],[805,362],[1140,160],[175,295],[405,88],[622,358]
 const PICS={3:"ahmad.jpg"},NICK={3:"المرموط"},PRIDE=[[6,"قوت الهيلث"]]; // لوحة الفخر: [رقم الطير، اللقب] // صورة خاصة للي ما طلع بصورة الطيور (أحمد يحب المرموط)
 const TITLES=["ادفرنا","المطزطز","أكثر واحد يتأخر","ملك الطلعات"],MONTH=TODAY.slice(0,7);
 const LECS=S.filter(r=>r[4]==="l").map(r=>({k:r[0]+" "+r[1],d:r[0],t:r[2]}));
-let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[],poems=[],outs=[],comments=[],members=[];
+let FB=null,fsdb=null,profiles={},prog={},votes=[],jokes=[],pics=[],poems=[],outs=[],imps=[],comments=[],members=[];
 const nm=i=>"طير شلوى "+(BIRDS[i]||"");
 const likes=o=>Object.keys(o.likes||{}).length,boos=o=>Object.keys(o.boos||{}).length;
 const byBoos=(a,b)=>boos(b)-boos(a)||b.at-a.at;
@@ -673,14 +692,34 @@ $("olist").onchange=async e=>{const inp=e.target;if(!inp.dataset||!inp.dataset.o
   const o=outs.find(x=>x.id===inp.dataset.out),lab=inp.parentElement;lab.firstChild.textContent="جاري رفع الصور…";
   try{for(const f of inp.files){const img=await shrink(f,1280);await FB.addDoc(FB.collection(fsdb,"photos"),{img,cap:(o&&o.title||"").slice(0,120),by:mine,at:Date.now(),likes:{},out:inp.dataset.out})}}
   catch(err){lab.firstChild.textContent="ما انرفعت، جرّب صورة ثانية"}};
-$("odate").min=TODAY;
+$("odate").min=TODAY;$("idate").min=TODAY;
+// المهم: كل واجب أو اختبار وعدّاده
+const KIND={"اختبار":"📝","كويز":"✏️","واجب":"📚","تسليم":"📤","غيره":"📌"};
+const dueOf=o=>{const[y,m,d]=o.date.split("-").map(Number),[hh,mm]=(o.time||"23:59").split(":").map(Number);return new Date(y,m-1,d,hh,mm).getTime()};
+function left(ms){if(ms<=0)return"خلص الوقت";const m=Math.ceil(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+  return d?`باقي ${d} يوم${h?` و${h} ساعة`:""}`:h?`باقي ${h} ساعة${mi?` و${mi} دقيقة`:""}`:`باقي ${mi} دقيقة`}
+function renderImps(){const now=Date.now();
+  const L=imps.map(o=>({...o,due:dueOf(o)})).filter(o=>o.due>now-864e5).sort((a,b)=>a.due-b.due);
+  $("ilist").innerHTML=L.map(o=>{const t=o.due-now,c=t<=0?"done":t<864e5?"hot":t<3*864e5?"warm":"";
+    return `<article class="imp ${c}"><div class="k">${KIND[o.kind]||"📌"} ${esc(o.kind||"")}</div><h3 dir="auto">${esc(o.title)}</h3><div class="big">${left(t)}</div>
+      <div class="stat">${esc(fmt(o.date))}${o.time?` · الساعة <span dir="ltr">${esc(o.time)}</span>`:""}</div>
+      <div class="stat">سجّلها ${esc(nm(o.by))}${admin||o.by===mine?` · <button type="button" class="x" data-irm="${esc(o.id)}">امسح</button>`:""}</div></article>`}).join("")
+    ||`<p class="empty">ما فيه شي مهم جاي… ارتاحوا 😌 أو سجّلوا أول واحد تحت.</p>`}
+setInterval(()=>{if(page==="imp-s")renderImps()},3e4);
+$("ilist").onclick=async e=>{const b=e.target.closest("[data-irm]");if(!b||!FB||mine===null)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية";return}
+  try{await FB.deleteDoc(FB.doc(fsdb,"important",b.dataset.irm))}catch(err){$("imsg").textContent="ما انمسحت، جرّب مرة ثانية."}};
+$("iform").onsubmit=async e=>{e.preventDefault();if(!FB||mine===null)return;
+  const o={kind:$("ikind").value,title:$("ititle").value.trim().slice(0,80),date:$("idate").value,time:$("itime").value||"",by:mine,at:Date.now()};
+  if(!o.title||!o.date)return;$("imsg").textContent="جاري الحفظ…";
+  try{await FB.addDoc(FB.collection(fsdb,"important"),o);$("iform").reset();$("imsg").textContent="انسجّلت ✅ والعداد شغّال"}catch(err){$("imsg").textContent="ما انحفظت، جرّب مرة ثانية."}};
 $("oform").onsubmit=async e=>{e.preventDefault();if(!FB||mine===null)return;
   const o={title:$("otitle").value.trim().slice(0,80),date:$("odate").value,time:$("otime").value,place:$("oplace").value.trim().slice(0,200),by:mine,at:Date.now(),rsvp:{[mine]:"y"}};
   if(!o.title||!o.date||!o.time||!o.place)return;$("omsg").textContent="جاري النشر…";
   try{await FB.addDoc(FB.collection(fsdb,"outings"),o);$("oform").reset();$("omsg").textContent="انحطت الطلعة، وأنت جاي ✅"}catch(err){$("omsg").textContent="ما انحفظت، جرّب مرة ثانية."}};
 // كل قسم صفحة لحاله: الرابط بعد # يحدد الصفحة
 let page="birds";
-function route(){let h=decodeURIComponent(location.hash.slice(1))||"birds",anchor=null;
+function route(){let h=decodeURIComponent(location.hash.slice(1))||(mine!==null?"imp-s":"birds"),anchor=null;
   if(/^p\d+$/.test(h)){anchor=h;h="birds"}
   const t=document.querySelector(`section[data-page~="${CSS.escape(h)}"]`);
   if(!t||(t.classList.contains("priv")&&mine===null)||(t.classList.contains("admonly")&&!admin))h="birds";
@@ -689,7 +728,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1))||"birds",ancho
   seen(h);if(anchor&&$(anchor))$(anchor).scrollIntoView({block:"center"});else scrollTo(0,0)}
 addEventListener("hashchange",route);
 // «جديد» على الأقسام اللي نزل فيها شي من آخر زيارة
-const FEEDS={jokes:()=>jokes,poetry:()=>poems,pics:()=>pics,"outs-s":()=>outs};
+const FEEDS={"imp-s":()=>imps,jokes:()=>jokes,poetry:()=>poems,pics:()=>pics,"outs-s":()=>outs};
 const getSeen=k=>{try{return +localStorage.getItem("seen:"+k)||0}catch(e){return 0}};
 function seen(k){if(!FEEDS[k])return;try{localStorage.setItem("seen:"+k,Date.now())}catch(e){}badges()}
 function badges(){for(const k in FEEDS){const a=document.querySelector(`.nav a[href="#${k}"]`);if(!a)continue;a.dataset.label=a.dataset.label||a.textContent;
@@ -698,7 +737,7 @@ function badges(){for(const k in FEEDS){const a=document.querySelector(`.nav a[h
 // تنبيهات المتصفح وقت ما الموقع أو التطبيق مفتوح
 const T0=Date.now(),told=new Set();
 function notifyNew(){if(!("Notification" in window)||Notification.permission!=="granted"||mine===null)return;
-  const L=[...jokes.map(x=>["ذبة جديدة 😂",x.text,"#jokes",x]),...poems.map(x=>["قصيدة جديدة في بيت الشعر",x.text.split("\n")[0],"#poetry",x]),...outs.map(x=>["طلعة جديدة: "+x.title,fmt(x.date)+" "+x.time,"#outs-s",x])];
+  const L=[...jokes.map(x=>["ذبة جديدة 😂",x.text,"#jokes",x]),...poems.map(x=>["قصيدة جديدة في بيت الشعر",x.text.split("\n")[0],"#poetry",x]),...outs.map(x=>["طلعة جديدة: "+x.title,fmt(x.date)+" "+x.time,"#outs-s",x]),...imps.map(x=>["مهم: "+x.kind+" — "+x.title,fmt(x.date)+(x.time?" "+x.time:""),"#imp-s",x])];
   for(const [t,b,h,x] of L){if(x.at>T0&&x.by!==mine&&!told.has(x.id)){told.add(x.id);
     const o={body:(BIRDS[x.by]||"")+": "+String(b).slice(0,90),icon:"icon-192.png",data:location.origin+location.pathname+h};
     if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o));else try{new Notification(t,o)}catch(e){}}}}
@@ -792,9 +831,10 @@ render();sched();renderAll();route();
     me=u?u.uid:null;mine=md&&Number.isInteger(md.idx)&&BIRDS[md.idx]?md.idx:null;admin=mine!==null&&md.admin===true;
     $("adm").hidden=!admin;$("login").hidden=!!u;$("acct").hidden=!u;$("acctName").textContent=u?(mine!==null?"طير شلوى "+BIRDS[mine]:(u.email||"")):"";
     subs.forEach(f=>f());subs=[];gate();route();
-    if(mine===null){rows=[];prog={};outs=[];render();sched();renderAll();$("msg").textContent=u?"مانت بطير شلوى، صرّف نفسك.":"سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
+    if(mine===null){rows=[];prog={};outs=[];imps=[];renderImps();render();sched();renderAll();$("msg").textContent=u?"مانت بطير شلوى، صرّف نفسك.":"سجّل دخول بقوقل عشان تشوف التحضير وتحضّر.";return}
     $("jwho").innerHTML=opts(mine);renderAll();
     if(admin)subs.push(F.onSnapshot(F.collection(fs,"members"),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));renderMembers()},()=>{}));
+    subs.push(F.onSnapshot(F.collection(fs,"important"),s=>{imps=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>typeof o.date==="string"&&typeof o.title==="string");renderImps();badges();notifyNew()},()=>{}));
     subs.push(F.onSnapshot(F.collection(fs,"outings"),s=>{outs=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>typeof o.date==="string"&&typeof o.title==="string");renderOuts()},()=>{}));
     subs.push(F.onSnapshot(F.collection(fs,"progress"),s=>{prog={};for(const d of s.docs)prog[d.id]=d.data().done||{};renderCheck();renderFlock()},()=>{}));
     $("msg").textContent="";
