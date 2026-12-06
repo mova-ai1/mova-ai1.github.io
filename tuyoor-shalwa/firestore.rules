@@ -13,7 +13,7 @@ service cloud.firestore {
     match /members/{e} {
       allow read: if request.auth != null && (e == email() || isAdmin());
       allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['idx', 'admin'])
-        && request.resource.data.idx is int && request.resource.data.idx >= 0 && request.resource.data.idx < 11
+        && request.resource.data.idx is int && request.resource.data.idx >= 0 && request.resource.data.idx < 12
         && request.resource.data.admin is bool;
       allow delete: if isAdmin() && e != email();
     }
